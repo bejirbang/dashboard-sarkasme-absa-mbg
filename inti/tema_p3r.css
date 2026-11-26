@@ -1,0 +1,626 @@
+<style>
+/* Tema biru: terinspirasi UI Persona 3 Reload (biru laut, air mengalir, gelembung, kaca, rasa melayang).
+   Semua bentuk dan warna dibuat dengan CSS; tidak memakai aset dari game. */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+  --b-dalam: #020b26;
+  --b-laut: #06235e;
+  --b-biru: #1f6fe5;
+  --b-sian: #4fd8ff;
+  --b-sian-muda: #a8f0ff;
+  --b-putih: #eaf6ff;
+  --b-abu: #9fb6d9;
+  --b-panel: rgba(8, 38, 104, 0.55);
+  --b-panel-2: rgba(4, 21, 74, 0.78);
+  --b-garis: rgba(168, 240, 255, 0.35);
+  --b-pendar: 0 0 18px rgba(79, 216, 255, 0.45);
+  --b-huruf: 'Exo 2', 'Inter', sans-serif;
+}
+
+/* ---------- Latar: laut dalam, berkas cahaya, pita miring ---------- */
+[data-testid="stApp"], [data-testid="stAppViewContainer"] {
+  background-color: var(--b-dalam) !important;
+  background-image:
+    linear-gradient(112deg, transparent 0 57%, rgba(79, 216, 255, 0.16) 57% 61%, transparent 61% 62.5%, rgba(234, 246, 255, 0.14) 62.5% 63%, transparent 63%),
+    repeating-linear-gradient(98deg, rgba(168, 240, 255, 0.045) 0 36px, transparent 36px 150px),
+    radial-gradient(ellipse 80% 45% at 30% -5%, rgba(120, 200, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, #0b4fb8 0%, #06235e 36%, #031441 70%, var(--b-dalam) 100%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: var(--b-putih);
+}
+[data-testid="stMain"], [data-testid="stMainBlockContainer"], [data-testid="stBottom"] > div { background: transparent !important; }
+[data-testid="stMain"] { position: relative; z-index: 1; }
+
+/* Gelembung: dua lapis, ukuran dan kecepatan berbeda. */
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  height: calc(100vh + 640px);
+  pointer-events: none;
+  z-index: 0;
+}
+[data-testid="stAppViewContainer"]::before {
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(168, 240, 255, 0.55) 0 3px, rgba(168, 240, 255, 0.12) 4px 6px, transparent 7px),
+    radial-gradient(circle at 70% 55%, rgba(168, 240, 255, 0.45) 0 2px, rgba(168, 240, 255, 0.1) 3px 5px, transparent 6px),
+    radial-gradient(circle at 40% 85%, rgba(234, 246, 255, 0.5) 0 4px, rgba(234, 246, 255, 0.1) 5px 8px, transparent 9px),
+    radial-gradient(circle at 88% 10%, rgba(168, 240, 255, 0.4) 0 2px, transparent 3px);
+  background-size: 340px 640px;
+  opacity: 0.7;
+}
+[data-testid="stAppViewContainer"]::after {
+  background-image:
+    radial-gradient(circle at 25% 60%, rgba(168, 240, 255, 0.35) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60% 15%, rgba(168, 240, 255, 0.3) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 75%, rgba(234, 246, 255, 0.35) 0 2px, transparent 3px);
+  background-size: 210px 320px;
+  opacity: 0.8;
+}
+
+/* ---------- Header dan navigasi atas ---------- */
+[data-testid="stHeader"] {
+  background: rgba(2, 11, 38, 0.72) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--b-sian);
+  box-shadow: 0 2px 22px rgba(79, 216, 255, 0.35);
+}
+[data-testid="stHeader"] *, [data-testid="stTopNavLink"] * { color: var(--b-putih) !important; }
+[data-testid="stTopNavLink"] {
+  border-radius: 0 !important;
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-testid="stTopNavLink"]:hover { background: rgba(79, 216, 255, 0.18) !important; transform: skewX(-14deg); }
+[data-testid="stTopNavLink"][aria-current="page"] {
+  background: var(--b-putih) !important;
+  transform: skewX(-14deg);
+  box-shadow: 4px 4px 0 var(--b-sian);
+}
+[data-testid="stApp"] [data-testid="stTopNavLink"][aria-current="page"] * { color: var(--b-laut) !important; }
+
+/* ---------- Teks ---------- */
+[data-testid="stApp"] [data-testid="stMarkdownContainer"],
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stApp"] [data-testid="stWidgetLabel"] p,
+[data-testid="stApp"] h1, [data-testid="stApp"] h2, [data-testid="stApp"] h3,
+[data-testid="stApp"] h4, [data-testid="stApp"] h5, [data-testid="stApp"] h6 {
+  color: var(--b-putih) !important;
+}
+[data-testid="stApp"] [data-testid="stCaptionContainer"],
+[data-testid="stApp"] [data-testid="stCaptionContainer"] p { color: var(--b-abu) !important; }
+[data-testid="stApp"] strong { color: #ffffff; }
+[data-testid="stApp"] a { color: var(--b-sian) !important; }
+[data-testid="stApp"] hr { border-color: var(--b-garis) !important; }
+
+[data-testid="stApp"] h1 {
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;
+  text-shadow: 3px 3px 0 var(--b-biru), 0 0 22px rgba(79, 216, 255, 0.55);
+  padding-bottom: 0.18em !important;
+  background: linear-gradient(90deg, var(--b-sian) 0 55%, rgba(79, 216, 255, 0) 100%) no-repeat left bottom / 100% 4px;
+}
+[data-testid="stApp"] h1 * { color: #ffffff !important; }
+
+[data-testid="stApp"] h2, [data-testid="stApp"] h3, [data-testid="stApp"] h4, [data-testid="stApp"] h5 {
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-testid="stApp"] h2, [data-testid="stApp"] h3 {
+  border-left: 6px solid var(--b-sian);
+  padding-left: 0.5em !important;
+  text-shadow: 0 0 14px rgba(79, 216, 255, 0.35);
+}
+[data-testid="stHeadingDivider"] { background: linear-gradient(90deg, var(--b-sian), transparent) !important; height: 2px !important; }
+
+/* ---------- Kartu: panel kaca dengan pantulan dan sudut terpotong ---------- */
+[class*="st-key-kartu_"] {
+  background: linear-gradient(160deg, rgba(31, 111, 229, 0.32) 0%, rgba(6, 35, 94, 0.62) 45%, rgba(2, 11, 38, 0.82) 100%) !important;
+  border: 1px solid var(--b-garis) !important;
+  border-radius: 0 !important;
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 32px rgba(79, 216, 255, 0.08);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  position: relative;
+}
+[class*="st-key-kartu_"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(234, 246, 255, 0.10), rgba(234, 246, 255, 0));
+  pointer-events: none;
+}
+[class*="st-key-kartu_"]::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 26px; height: 26px;
+  background: linear-gradient(135deg, var(--b-sian) 0 50%, transparent 50%);
+  pointer-events: none;
+}
+[class*="st-key-kartu_"] [class*="st-key-kartu_"] { background: var(--b-panel-2) !important; }
+
+[data-testid="stMetric"] {
+  background: linear-gradient(160deg, rgba(31, 111, 229, 0.28), rgba(2, 11, 38, 0.7)) !important;
+  border: 1px solid var(--b-garis) !important;
+  border-left: 4px solid var(--b-sian) !important;
+  border-radius: 0 !important;
+  padding: 0.65rem 0.85rem !important;
+}
+[data-testid="stMetricChart"] svg { background-color: transparent !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 14px rgba(79, 216, 255, 0.5);
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--b-sian) !important;
+}
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * { color: var(--b-abu) !important; }
+[data-testid="stMetricIcon"] { color: var(--b-sian) !important; }
+[data-testid="stMetricChart"] .mark-line path { stroke: var(--b-sian-muda) !important; }
+[data-testid="stMetricChart"] .mark-area path { fill: rgba(79, 216, 255, 0.28) !important; }
+[data-testid="stMetricChart"] .mark-rect path { fill: var(--b-sian) !important; }
+
+/* ---------- Tombol ---------- */
+[data-testid="stApp"] button {
+  border-radius: 0 !important;
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+[data-testid="stApp"] button[kind="secondary"], [data-testid="stApp"] button[kind="segmented_control"],
+[data-testid="stApp"] button[kind="pills"], [data-testid="stPopoverButton"] {
+  background: rgba(4, 21, 74, 0.65) !important;
+  border: 1px solid var(--b-sian) !important;
+  color: var(--b-putih) !important;
+}
+[data-testid="stApp"] button[kind="secondary"]:hover, [data-testid="stApp"] button[kind="segmented_control"]:hover,
+[data-testid="stPopoverButton"]:hover { border-color: var(--b-sian-muda) !important; color: #ffffff !important; box-shadow: var(--b-pendar); }
+[data-testid="stApp"] button[kind="primary"], [data-testid="stApp"] button[kind="primaryFormSubmit"],
+[data-testid="stApp"] button[kind="segmented_controlActive"], [data-testid="stApp"] button[kind="pillsActive"] {
+  background: var(--b-putih) !important;
+  border: 1px solid var(--b-putih) !important;
+  color: var(--b-laut) !important;
+  box-shadow: 4px 4px 0 var(--b-biru), 0 0 16px rgba(79, 216, 255, 0.45);
+}
+[data-testid="stApp"] button[kind="primary"], [data-testid="stApp"] button[kind="primaryFormSubmit"] { transform: skewX(-10deg); }
+[data-testid="stApp"] button[kind="tertiary"], [data-testid="stApp"] button[kind="tertiary"] * { color: var(--b-putih) !important; }
+[data-testid="stApp"] button * { color: inherit !important; }
+/* Tombol berlatar putih: teks biru tua (mengalahkan aturan teks markdown umum di atas). */
+[data-testid="stApp"] button[kind="primary"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] button[kind="primaryFormSubmit"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] button[kind="pillsActive"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] button[kind="segmented_controlActive"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] button[kind="primary"] *, [data-testid="stApp"] button[kind="primaryFormSubmit"] * { color: var(--b-laut) !important; }
+
+[data-testid="stPageLink-NavLink"] {
+  border: 1px solid var(--b-garis);
+  border-radius: 0 !important;
+  background: rgba(4, 21, 74, 0.6);
+}
+[data-testid="stPageLink-NavLink"]:hover { background: var(--b-putih) !important; }
+[data-testid="stPageLink-NavLink"] * { color: var(--b-putih) !important; }
+[data-testid="stApp"] [data-testid="stPageLink-NavLink"]:hover * { color: var(--b-laut) !important; }
+[data-testid="stPageLink-NavLink"] p {
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+button[data-variant="segmented_control"] {
+  background: rgba(4, 21, 74, 0.65) !important;
+  border: 1px solid var(--b-sian) !important;
+  border-radius: 0 !important;
+}
+button[data-variant="segmented_control"] p { color: var(--b-putih) !important; text-transform: uppercase; font-family: var(--b-huruf) !important; font-style: italic; font-weight: 700 !important; letter-spacing: 0.05em; }
+button[data-variant="segmented_control"] [data-testid="stIconMaterial"] { color: var(--b-sian) !important; }
+button[data-variant="segmented_control"][aria-checked="true"] {
+  background: var(--b-putih) !important;
+  box-shadow: 3px 3px 0 var(--b-biru), 0 0 14px rgba(79, 216, 255, 0.5);
+  position: relative;
+  z-index: 1;
+}
+[data-testid="stApp"] button[data-variant="segmented_control"][aria-checked="true"] p,
+[data-testid="stApp"] button[data-variant="segmented_control"][aria-checked="true"] [data-testid="stIconMaterial"] { color: var(--b-laut) !important; }
+
+[data-testid="stCheckbox"] label:has(input[role="switch"]:checked) > div:first-of-type { background: var(--b-sian) !important; }
+
+[data-testid="stTab"] { border-radius: 0 !important; }
+[data-testid="stTab"] p { color: var(--b-abu) !important; font-family: var(--b-huruf) !important; font-style: italic; font-weight: 700 !important; text-transform: uppercase; }
+[data-testid="stTab"]:hover p { color: var(--b-sian-muda) !important; }
+[data-testid="stTab"][aria-selected="true"] { background: var(--b-putih) !important; transform: skewX(-12deg); box-shadow: 3px 3px 0 var(--b-sian); }
+[data-testid="stApp"] [data-testid="stTab"][aria-selected="true"] p,
+[data-testid="stApp"] [data-testid="stTab"][aria-selected="true"] [data-testid="stIconMaterial"] { color: var(--b-laut) !important; }
+[data-baseweb="tab-highlight"] { background: var(--b-sian) !important; }
+[data-baseweb="tab-border"] { background: var(--b-garis) !important; }
+
+/* ---------- Popover, alert, expander, input ---------- */
+[data-testid="stPopoverBody"], [data-testid="stTopNavPopoverBody"] {
+  background: linear-gradient(160deg, #0a3488, #04154a 60%, var(--b-dalam)) !important;
+  border: 1px solid var(--b-sian) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 26px rgba(79, 216, 255, 0.3);
+}
+[data-testid="stPopoverBody"] [data-testid="stWidgetLabel"] p { color: var(--b-putih) !important; }
+
+[data-testid="stAlertContainer"] {
+  background: var(--b-panel-2) !important;
+  border-radius: 0 !important;
+  border-left: 6px solid var(--b-sian) !important;
+}
+[data-testid="stAlertContainer"] *, [data-testid="stAlertContainer"] p { color: var(--b-putih) !important; }
+[data-testid="stExpander"] details { background: var(--b-panel) !important; border: 1px solid var(--b-garis) !important; border-radius: 0 !important; }
+[data-testid="stExpander"] summary * { color: var(--b-putih) !important; }
+[data-testid="stCode"] pre, [data-testid="stCode"] code { background: var(--b-dalam) !important; color: var(--b-sian-muda) !important; border-radius: 0 !important; }
+
+/* Isian (Streamlit >= 1.57 memakai react-aria). Popover dirender di luar stApp, jadi tanpa awalan stApp. */
+[data-testid="stMultiSelect"] [data-rac][role="group"],
+[data-testid="stSelectbox"] [data-rac][role="group"],
+[data-testid="stDateInputField"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stTextInputRootElement"],
+[data-testid="stNumberInputContainer"] {
+  background: rgba(2, 11, 38, 0.75) !important;
+  border-color: rgba(79, 216, 255, 0.55) !important;
+  border-radius: 0 !important;
+}
+[data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input {
+  background: transparent !important;
+}
+[data-testid="stMultiSelect"] *, [data-testid="stSelectbox"] *, [data-testid="stDateInputField"] *,
+[data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input { color: var(--b-putih) !important; }
+[data-tag] { background: var(--b-biru) !important; border-radius: 0 !important; }
+[data-tag] * { color: #ffffff !important; }
+div:has(> [role="listbox"]), [role="listbox"] { background: #04154a !important; border-radius: 0 !important; }
+[role="listbox"] [role="option"] { color: var(--b-putih) !important; }
+[role="listbox"] [data-item-hl] { background: rgba(79, 216, 255, 0.22) !important; }
+[data-testid="stFileUploaderDropzone"] { background: var(--b-panel) !important; border: 1px dashed var(--b-sian) !important; border-radius: 0 !important; }
+[data-testid="stFileUploaderDropzone"] * { color: var(--b-putih) !important; }
+
+[data-testid="stDataFrame"] { border: 1px solid var(--b-sian); box-shadow: 0 0 16px rgba(79, 216, 255, 0.2); }
+
+[data-testid="stIconMaterial"], span[role="img"][translate="no"] { font-family: 'Material Symbols Rounded' !important; text-transform: none !important; letter-spacing: normal !important; font-style: normal !important; }
+
+[data-testid="stTable"] table { background: transparent !important; border-color: var(--b-garis) !important; }
+[data-testid="stTable"] th {
+  background: linear-gradient(90deg, var(--b-biru), #0a3488) !important;
+  color: #ffffff !important;
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+[data-testid="stTable"] td { color: var(--b-putih) !important; border-color: rgba(168, 240, 255, 0.16) !important; }
+[data-testid="stTable"] tr:nth-child(even) td { background: rgba(79, 216, 255, 0.05) !important; }
+[data-testid="stTable"] tr:hover td { background: rgba(79, 216, 255, 0.12) !important; }
+
+[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipIcon"] * { color: var(--b-abu) !important; stroke: var(--b-abu); }
+.stMarkdownBadge {
+  background: rgba(79, 216, 255, 0.12) !important;
+  color: var(--b-putih) !important;
+  border: 1px solid rgba(79, 216, 255, 0.4);
+  border-radius: 0 !important;
+}
+.stMarkdownBadge * { color: var(--b-putih) !important; }
+
+.st-key-hasil_kosong h2, .st-key-pembuat h2 { border-left: none !important; padding-left: 0 !important; color: var(--b-sian) !important; }
+
+/* ---------- Tombol panduan mengambang ---------- */
+.st-key-panduan_tombol [data-testid="stPopoverButton"] {
+  background: var(--b-putih) !important;
+  border: 1px solid var(--b-putih) !important;
+  border-radius: 0 !important;
+  color: var(--b-laut) !important;
+  box-shadow: 5px 5px 0 var(--b-biru), 0 0 24px rgba(79, 216, 255, 0.6) !important;
+  transform: skewX(-12deg);
+  font-family: var(--b-huruf) !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em;
+}
+[data-testid="stApp"] .st-key-panduan_tombol [data-testid="stPopoverButton"] * { color: var(--b-laut) !important; }
+
+/* ---------- Gerak: melayang, gelembung, riak, balik kartu ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes b-naik { from { transform: translateY(0); } to { transform: translateY(-640px); } }
+  @keyframes b-naik-kecil { from { transform: translateY(0); } to { transform: translateY(-320px); } }
+  @keyframes b-muncul {
+    0%   { transform: translateY(18px); filter: blur(6px); opacity: 0; }
+    100% { transform: translateY(0); filter: blur(0); opacity: 1; }
+  }
+  @keyframes b-apung {
+    0%   { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes b-balik {
+    0%   { transform: perspective(500px) rotateY(80deg) skewX(-12deg); opacity: 0.2; }
+    100% { transform: perspective(500px) rotateY(0) skewX(-12deg); opacity: 1; }
+  }
+  @keyframes b-balik-lurus {
+    0%   { transform: perspective(500px) rotateY(80deg); opacity: 0.2; }
+    100% { transform: perspective(500px) rotateY(0); opacity: 1; }
+  }
+  @keyframes b-kilau {
+    0%   { transform: translateX(-160%) skewX(-25deg); opacity: 0; }
+    25%  { opacity: 1; }
+    100% { transform: translateX(320%) skewX(-25deg); opacity: 0; }
+  }
+  @keyframes b-riak {
+    0%   { box-shadow: 0 0 0 0 rgba(79, 216, 255, 0.75); }
+    100% { box-shadow: 0 0 0 16px rgba(79, 216, 255, 0); }
+  }
+  @keyframes b-ayun {
+    0%, 100% { transform: skewX(-12deg) translateY(0); }
+    50%      { transform: skewX(-12deg) translateY(-5px); }
+  }
+
+  [data-testid="stAppViewContainer"]::before { animation: b-naik 38s linear infinite; }
+  [data-testid="stAppViewContainer"]::after { animation: b-naik-kecil 22s linear infinite; }
+
+  [data-testid="stApp"] h1 { animation: b-muncul 0.6s cubic-bezier(.2, .8, .3, 1) both; }
+  [class*="st-key-kartu_"], [data-testid="stMetric"] { animation: b-apung 0.55s cubic-bezier(.2, .8, .3, 1) both; }
+
+  [data-testid="stApp"] button,
+  [data-testid="stPageLink-NavLink"],
+  [data-testid="stTopNavLink"] {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease-out, box-shadow 0.2s ease-out, background-color 0.15s;
+  }
+  [data-testid="stApp"] button:hover:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:hover { transform: skewX(-10deg) translateY(-2px); }
+
+  [data-testid="stApp"] button::after,
+  [data-testid="stPageLink-NavLink"]::after {
+    content: "";
+    position: absolute;
+    top: -20%; bottom: -20%; left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgba(168, 240, 255, 0.75), transparent);
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-testid="stApp"] button:hover:not(:disabled)::after,
+  [data-testid="stPageLink-NavLink"]:hover::after { animation: b-kilau 0.6s ease-out; }
+  [data-testid="stApp"] button:active:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:active { animation: b-riak 0.5s ease-out; }
+
+  button[data-variant="segmented_control"][aria-checked="true"] { animation: b-balik-lurus 0.4s cubic-bezier(.2, .8, .3, 1.2); }
+  [data-testid="stTab"][aria-selected="true"],
+  [data-testid="stTopNavLink"][aria-current="page"] { animation: b-balik 0.4s cubic-bezier(.2, .8, .3, 1.2); }
+
+  .st-key-panduan_tombol [data-testid="stPopoverButton"] { animation: b-ayun 3.2s ease-in-out infinite; }
+  .st-key-panduan_tombol [data-testid="stPopoverButton"]:hover { animation-play-state: paused; }
+}
+/* ===================== Transisi antar menu & efek klik (inti/efek.js) =====================
+   Lima varian, satu per halaman tujuan ([data-v], dipilih di efek.js):
+   1 riak (Selamat datang), 2 pasang naik (Ringkasan), 3 arus (Distribusi), 4 kaca (Performa), 5 selam (Coba model).
+   Semua: gerak halus tanpa kilatan layar (aman untuk mata), gelembung naik. Klik: cincin riak, pecahan kaca, gelembung. */
+#efek-transisi {
+  --p3-ease: cubic-bezier(.65, 0, .35, 1);
+  --p3-laut: linear-gradient(180deg, #0b4fb8, var(--b-laut) 45%, var(--b-dalam));
+  --p3-cahaya: repeating-linear-gradient(98deg, rgba(168, 240, 255, 0.07) 0 30px, transparent 30px 120px);
+}
+
+#efek-transisi > b {
+  inset: 0; z-index: 1;
+  background-image:
+    radial-gradient(circle at 20% 70%, rgba(168, 240, 255, 0.7) 0 4px, rgba(168, 240, 255, 0.15) 5px 8px, transparent 9px),
+    radial-gradient(circle at 65% 40%, rgba(234, 246, 255, 0.6) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 85%, rgba(168, 240, 255, 0.6) 0 6px, rgba(168, 240, 255, 0.12) 7px 11px, transparent 12px),
+    radial-gradient(circle at 40% 20%, rgba(168, 240, 255, 0.5) 0 2px, transparent 3px);
+  background-size: 260px 260px;
+  opacity: 0;
+}
+@keyframes p3-gelembung-masuk { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes p3-gelembung-keluar { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-160px); opacity: 0; } }
+#efek-transisi.tutup > b { animation: p3-gelembung-masuk 0.4s ease-out 0.2s both; }
+#efek-transisi.buka > b { animation: p3-gelembung-keluar 0.5s ease-in both; }
+
+/* --- 1. Riak: air meluas dari titik klik (dua lapis), cincin riak, kilau; surut ke atas dengan tepi bergelombang. --- */
+#efek-transisi[data-v="1"] > i:nth-child(1), #efek-transisi[data-v="1"] > i:nth-child(2) {
+  left: 0; right: 0; top: 0; bottom: -40px;
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  -webkit-mask: radial-gradient(30px at 50% calc(100% + 12px), transparent 98%, #000) 50% 0 / 60px 100% repeat-x;
+          mask: radial-gradient(30px at 50% calc(100% + 12px), transparent 98%, #000) 50% 0 / 60px 100% repeat-x;
+}
+#efek-transisi[data-v="1"] > i:nth-child(1) { background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), var(--b-sian) 0%, var(--b-biru) 35%, var(--b-laut) 85%); }
+#efek-transisi[data-v="1"] > i:nth-child(2) { background: var(--p3-cahaya), radial-gradient(ellipse 80% 50% at 50% 0%, rgba(120, 200, 255, 0.45), transparent 70%), var(--p3-laut); }
+#efek-transisi[data-v="1"] > i:nth-child(3) {
+  left: var(--x, 50%); top: var(--y, 50%);
+  width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(168, 240, 255, 0.6), 0 0 20px rgba(79, 216, 255, 0.35);
+  transform: scale(0); opacity: 0;
+}
+#efek-transisi[data-v="1"] > i:nth-child(4) {
+  top: -20%; bottom: -20%; left: 0; width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(234, 246, 255, 0.22), transparent);
+  transform: translateX(-150%) skewX(-22deg); opacity: 0;
+}
+@keyframes p3-meluas { to { clip-path: circle(160% at var(--x, 50%) var(--y, 50%)); } }
+@keyframes p3-cincin { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes p3-kilau { 0% { transform: translateX(-150%) skewX(-22deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(560%) skewX(-22deg); opacity: 0; } }
+@keyframes p3-surut { from { clip-path: circle(160% at var(--x, 50%) var(--y, 50%)); transform: translateY(0); } to { clip-path: circle(160% at var(--x, 50%) var(--y, 50%)); transform: translateY(-112%); } }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(1) { animation: p3-meluas 0.5s var(--p3-ease) both; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(2) { animation: p3-meluas 0.5s var(--p3-ease) 0.09s both; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(3) { animation: p3-cincin 0.6s cubic-bezier(.2, .8, .3, 1) both; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(4) { animation: p3-kilau 0.5s ease-out 0.3s both; }
+#efek-transisi.buka[data-v="1"] > i:nth-child(1), #efek-transisi.buka[data-v="1"] > i:nth-child(2) { animation: p3-surut 0.55s var(--p3-ease) both; }
+#efek-transisi.buka[data-v="1"] > i:nth-child(1) { animation-delay: 0.08s; }
+
+/* --- 2. Pasang naik: ombak naik dari bawah (dua lapis), lalu terus naik ke atas; tepi atas dan bawah bergelombang. --- */
+#efek-transisi[data-v="2"] > i:nth-child(1), #efek-transisi[data-v="2"] > i:nth-child(2) {
+  left: 0; right: 0; top: -40px; bottom: -40px;
+  transform: translateY(120vh);
+  -webkit-mask:
+    radial-gradient(30px at 50% -12px, transparent 98%, #000) 50% 0 / 60px 51% repeat-x,
+    radial-gradient(30px at 50% calc(100% + 12px), transparent 98%, #000) 50% 100% / 60px 51% repeat-x;
+          mask:
+    radial-gradient(30px at 50% -12px, transparent 98%, #000) 50% 0 / 60px 51% repeat-x,
+    radial-gradient(30px at 50% calc(100% + 12px), transparent 98%, #000) 50% 100% / 60px 51% repeat-x;
+}
+#efek-transisi[data-v="2"] > i:nth-child(1) { background: linear-gradient(180deg, var(--b-sian), var(--b-biru) 30%, var(--b-laut)); }
+#efek-transisi[data-v="2"] > i:nth-child(2) { background: var(--p3-cahaya), var(--p3-laut); }
+#efek-transisi[data-v="2"] > i:nth-child(3), #efek-transisi[data-v="2"] > i:nth-child(4) { display: none; }
+@keyframes p3-v2-naik { from { transform: translateY(120vh); } to { transform: translateY(0); } }
+@keyframes p3-v2-terus-naik { from { transform: translateY(0); } to { transform: translateY(-125vh); } }
+#efek-transisi.tutup[data-v="2"] > i:nth-child(1) { animation: p3-v2-naik 0.5s var(--p3-ease) both; }
+#efek-transisi.tutup[data-v="2"] > i:nth-child(2) { animation: p3-v2-naik 0.5s var(--p3-ease) 0.1s both; }
+#efek-transisi.buka[data-v="2"] > i:nth-child(2) { animation: p3-v2-terus-naik 0.55s var(--p3-ease) both; }
+#efek-transisi.buka[data-v="2"] > i:nth-child(1) { animation: p3-v2-terus-naik 0.55s var(--p3-ease) 0.08s both; }
+
+/* --- 3. Arus: dua lapis air mengalir mulus dari kanan ke kiri dan terus keluar ke kiri; tepi kiri dan kanan bergelombang. --- */
+#efek-transisi[data-v="3"] > i:nth-child(1), #efek-transisi[data-v="3"] > i:nth-child(2) {
+  top: 0; bottom: 0; left: -40px; right: -40px;
+  transform: translateX(120vw);
+  -webkit-mask:
+    radial-gradient(30px at -12px 50%, transparent 98%, #000) 0 50% / 51% 60px repeat-y,
+    radial-gradient(30px at calc(100% + 12px) 50%, transparent 98%, #000) 100% 50% / 51% 60px repeat-y;
+          mask:
+    radial-gradient(30px at -12px 50%, transparent 98%, #000) 0 50% / 51% 60px repeat-y,
+    radial-gradient(30px at calc(100% + 12px) 50%, transparent 98%, #000) 100% 50% / 51% 60px repeat-y;
+}
+#efek-transisi[data-v="3"] > i:nth-child(1) { background: linear-gradient(90deg, var(--b-sian), var(--b-biru) 25%, var(--b-laut)); }
+#efek-transisi[data-v="3"] > i:nth-child(2) { background: var(--p3-cahaya), var(--p3-laut); }
+#efek-transisi[data-v="3"] > i:nth-child(3), #efek-transisi[data-v="3"] > i:nth-child(4) { display: none; }
+@keyframes p3-v3-masuk { from { transform: translateX(120vw); } to { transform: translateX(0); } }
+@keyframes p3-v3-keluar { from { transform: translateX(0); } to { transform: translateX(-125vw); } }
+#efek-transisi.tutup[data-v="3"] > i:nth-child(1) { animation: p3-v3-masuk 0.5s var(--p3-ease) both; }
+#efek-transisi.tutup[data-v="3"] > i:nth-child(2) { animation: p3-v3-masuk 0.5s var(--p3-ease) 0.1s both; }
+#efek-transisi.buka[data-v="3"] > i:nth-child(2) { animation: p3-v3-keluar 0.55s var(--p3-ease) both; }
+#efek-transisi.buka[data-v="3"] > i:nth-child(1) { animation: p3-v3-keluar 0.55s var(--p3-ease) 0.08s both; }
+
+/* --- 4. Kaca: panel kaca miring berlapis menyapu dari kiri, lalu lanjut keluar ke kanan; garis cahaya. --- */
+#efek-transisi[data-v="4"] > i {
+  top: -10%; bottom: -10%; left: -25%; width: 150%;
+  transform: translateX(-160vw) skewX(-20deg);
+}
+#efek-transisi[data-v="4"] > i:nth-child(1) { background: linear-gradient(90deg, rgba(79, 216, 255, 0.55), rgba(31, 111, 229, 0.7)); }
+#efek-transisi[data-v="4"] > i:nth-child(2) { background: linear-gradient(90deg, var(--b-biru), #0a3488); }
+#efek-transisi[data-v="4"] > i:nth-child(3) { background: var(--p3-cahaya), var(--p3-laut); box-shadow: inset 2px 0 0 var(--b-sian-muda); }
+#efek-transisi[data-v="4"] > i:nth-child(4) { left: 52%; width: 1.2%; background: rgba(168, 240, 255, 0.6); box-shadow: 0 0 14px rgba(79, 216, 255, 0.5); }
+@keyframes p3-v4-masuk { from { transform: translateX(-160vw) skewX(-20deg); } to { transform: translateX(0) skewX(-20deg); } }
+@keyframes p3-v4-keluar { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(170vw) skewX(-20deg); } }
+#efek-transisi.tutup[data-v="4"] > i { animation: p3-v4-masuk 0.44s var(--p3-ease) both; }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(2) { animation-delay: 0.06s; }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(3) { animation-delay: 0.12s; }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(4) { animation-delay: 0.2s; }
+#efek-transisi.buka[data-v="4"] > i { animation: p3-v4-keluar 0.48s var(--p3-ease) both; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(3) { animation-delay: 0.04s; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(2) { animation-delay: 0.09s; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(1) { animation-delay: 0.14s; }
+
+/* --- 5. Selam: lingkaran dari tengah layar dengan cincin, lalu larut naik dan memudar seperti muncul ke permukaan. --- */
+#efek-transisi[data-v="5"] > i:nth-child(1), #efek-transisi[data-v="5"] > i:nth-child(2) { inset: 0; clip-path: circle(0 at 50% 50%); }
+#efek-transisi[data-v="5"] > i:nth-child(1) { background: radial-gradient(circle at 50% 50%, var(--b-sian) 0%, var(--b-biru) 35%, var(--b-laut) 80%); }
+#efek-transisi[data-v="5"] > i:nth-child(2) { background: var(--p3-cahaya), radial-gradient(circle at 50% 45%, #0b4fb8, var(--b-laut) 50%, var(--b-dalam)); }
+#efek-transisi[data-v="5"] > i:nth-child(3) {
+  left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(168, 240, 255, 0.5), inset 0 0 0 14px rgba(79, 216, 255, 0.08);
+  transform: scale(0); opacity: 0;
+}
+#efek-transisi[data-v="5"] > i:nth-child(4) { display: none; }
+@keyframes p3-v5-iris { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes p3-v5-larut {
+  from { clip-path: circle(75% at 50% 50%); transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  to   { clip-path: circle(75% at 50% 50%); transform: translateY(-14vh) scale(1.12); opacity: 0; filter: blur(10px); }
+}
+#efek-transisi.tutup[data-v="5"] > i:nth-child(1) { animation: p3-v5-iris 0.5s var(--p3-ease) both; }
+#efek-transisi.tutup[data-v="5"] > i:nth-child(2) { animation: p3-v5-iris 0.5s var(--p3-ease) 0.1s both; }
+#efek-transisi.tutup[data-v="5"] > i:nth-child(3) { animation: p3-cincin 0.55s cubic-bezier(.2, .8, .3, 1) 0.05s both; }
+#efek-transisi.buka[data-v="5"] > i:nth-child(1), #efek-transisi.buka[data-v="5"] > i:nth-child(2) { animation: p3-v5-larut 0.45s ease-in both; }
+#efek-transisi.buka[data-v="5"] > i:nth-child(1) { animation-delay: 0.06s; }
+
+/* --- Kutipan "Memento mori..." di kanan header: huruf miring berpendar, mengayun seperti di dalam air --- */
+#kutipan-tema .kutipan-teks > span {
+  display: inline-block;
+  font-family: var(--b-huruf);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--b-putih);
+  text-shadow: 0 0 10px rgba(79, 216, 255, 0.8), 2px 2px 0 var(--b-biru);
+}
+#kutipan-tema .kutipan-teks > .spasi { width: 0.5em; }
+#kutipan-tema .kutipan-teks { border-bottom: 2px solid var(--b-sian); padding-bottom: 2px; }
+#kutipan-tema .kutipan-titik > span {
+  width: 7px; height: 7px; margin-left: 4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--b-sian-muda);
+  background: radial-gradient(circle at 35% 35%, #ffffff 0 1.5px, transparent 2px);
+  box-shadow: 0 0 8px rgba(79, 216, 255, 0.8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes p3-ayun { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  #kutipan-tema .kutipan-teks > span { animation: p3-ayun 2.4s ease-in-out calc(var(--i) * 0.09s) infinite; }
+}
+
+/* Efek klik */
+.efek-klik > i {
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2px solid var(--b-sian-muda);
+  box-shadow: 0 0 10px rgba(79, 216, 255, 0.7);
+  animation: p3-riak 0.7s cubic-bezier(.2, .8, .3, 1) both;
+}
+.efek-klik > i:nth-child(2) { animation-delay: 0.1s; }
+.efek-klik > i:nth-child(3) { animation-delay: 0.2s; }
+.efek-klik > s {
+  width: 12px; height: 18px; margin: -9px 0 0 -6px;
+  background: linear-gradient(135deg, var(--b-sian-muda), var(--b-sian) 45%, rgba(31, 111, 229, 0.4));
+  clip-path: polygon(50% 0, 100% 100%, 0 75%);
+  filter: drop-shadow(0 0 2px rgba(79, 216, 255, 0.5));
+  animation: p3-pecah 0.62s cubic-bezier(.2, .8, .3, 1) both;
+}
+.efek-klik > u {
+  width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(234, 246, 255, 0.9);
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px);
+  animation: p3-gelembung 0.9s ease-out var(--t, 0s) both;
+}
+
+@keyframes p3-riak { from { transform: scale(0.2); opacity: 1; } to { transform: scale(5.5); opacity: 0; } }
+@keyframes p3-pecah {
+  from { transform: rotate(var(--a)) translateX(4px) rotate(0) scale(var(--s)); opacity: 1; }
+  to   { transform: rotate(var(--a)) translateX(var(--d)) rotate(var(--r)) scale(var(--s)); opacity: 0; }
+}
+@keyframes p3-gelembung {
+  0%   { transform: translate(0, 0) scale(var(--s)); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(var(--dx), -80px) scale(var(--s)); opacity: 0; }
+}
+</style>
