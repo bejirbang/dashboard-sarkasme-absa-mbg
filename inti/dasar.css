@@ -1,0 +1,18 @@
+<style>
+
+.st-key-panduan {
+  position: fixed !important;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  width: auto !important;
+  align-items: flex-end;
+}
+.st-key-panduan_tombol [data-testid="stPopoverButton"] {
+  border-radius: 999px !important;
+  padding: 0.55rem 1.15rem !important;
+  box-shadow: 0 8px 22px rgba(46, 52, 64, 0.28);
+  font-weight: 600;
+}
+.st-key-panduan_tombol [data-testid="stPopoverButton"]:hover { transform: translateY(-2px); }
+</style>
