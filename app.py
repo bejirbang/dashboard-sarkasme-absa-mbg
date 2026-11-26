@@ -1,15 +1,23 @@
 import streamlit as st
 
+from inti.tampilan import baris_atas, footer, mulai_halaman, pasang_tema, tombol_panduan
+
 st.set_page_config(page_title="Respons Masyarakat terhadap MBG", page_icon=":material/restaurant:", layout="wide")
 
 halaman = st.navigation(
     [
         st.Page(
+            "halaman/selamat_datang.py",
+            title="Selamat datang",
+            icon=":material/waving_hand:",
+            default=True,
+            help="Pengantar penelitian, alur kerja, panduan tiap menu, dan daftar istilah.",
+        ),
+        st.Page(
             "halaman/ringkasan.py",
             title="Ringkasan",
-            icon=":material/home:",
-            default=True,
-            help="Gambaran singkat penelitian: jumlah data, distribusi label, dan skor model hasil evaluasi 5-fold.",
+            icon=":material/dashboard:",
+            help="Gambaran singkat: jumlah data, distribusi label, dan skor model hasil evaluasi 5-fold.",
         ),
         st.Page(
             "halaman/distribusi_respons.py",
@@ -32,4 +40,14 @@ halaman = st.navigation(
     ],
     position="top",
 )
-halaman.run()
+
+mulai_halaman()
+pasang_tema()
+baris_atas()
+tombol_panduan()
+
+try:
+    with st.container(key="tema_alt"):
+        halaman.run()
+finally:
+    footer()
