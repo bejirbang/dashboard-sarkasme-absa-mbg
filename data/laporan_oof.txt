@@ -1,0 +1,100 @@
+===== OUT-OF-FOLD 8299 baris, threshold sarkasme 0.5 =====
+--- aspect ---
+                  precision    recall  f1-score   support
+
+        anggaran      0.799     0.783     0.791      1721
+            gizi      0.740     0.836     0.786       856
+ keamanan_pangan      0.786     0.819     0.802      1259
+kualitas_makanan      0.748     0.705     0.726       942
+     pelaksanaan      0.743     0.741     0.742      2048
+            umum      0.709     0.675     0.692      1473
+
+        accuracy                          0.756      8299
+       macro avg      0.754     0.760     0.756      8299
+    weighted avg      0.755     0.756     0.755      8299
+
+                  anggaran  gizi  keamanan_pangan  kualitas_makanan  pelaksanaan  umum
+anggaran              1348    38               23                25          148   139
+gizi                    17   716               14                38           31    40
+keamanan_pangan         18    31             1031                33           94    52
+kualitas_makanan        32    72               46               664           85    43
+pelaksanaan            141    53              122                79         1518   135
+umum                   131    57               75                49          166   995
+--- sentimen ---
+              precision    recall  f1-score   support
+
+     negatif      0.882     0.840     0.861      5265
+      netral      0.620     0.687     0.652      1507
+     positif      0.645     0.682     0.663      1527
+
+    accuracy                          0.783      8299
+   macro avg      0.716     0.736     0.725      8299
+weighted avg      0.791     0.783     0.786      8299
+
+         negatif  netral  positif
+negatif     4424     457      384
+netral       281    1036      190
+positif      309     177     1041
+--- sarcasm ---
+                precision    recall  f1-score   support
+
+      sarkasme      0.734     0.726     0.730      1134
+tidak_sarkasme      0.957     0.958     0.957      7165
+
+      accuracy                          0.926      8299
+     macro avg      0.845     0.842     0.844      8299
+  weighted avg      0.926     0.926     0.926      8299
+
+                sarkasme  tidak_sarkasme
+sarkasme             823             311
+tidak_sarkasme       299            6866
+===== OUT-OF-FOLD 8299 baris, threshold sarkasme dari validasi tiap fold =====
+--- aspect ---
+                  precision    recall  f1-score   support
+
+        anggaran      0.799     0.783     0.791      1721
+            gizi      0.740     0.836     0.786       856
+ keamanan_pangan      0.786     0.819     0.802      1259
+kualitas_makanan      0.748     0.705     0.726       942
+     pelaksanaan      0.743     0.741     0.742      2048
+            umum      0.709     0.675     0.692      1473
+
+        accuracy                          0.756      8299
+       macro avg      0.754     0.760     0.756      8299
+    weighted avg      0.755     0.756     0.755      8299
+
+                  anggaran  gizi  keamanan_pangan  kualitas_makanan  pelaksanaan  umum
+anggaran              1348    38               23                25          148   139
+gizi                    17   716               14                38           31    40
+keamanan_pangan         18    31             1031                33           94    52
+kualitas_makanan        32    72               46               664           85    43
+pelaksanaan            141    53              122                79         1518   135
+umum                   131    57               75                49          166   995
+--- sentimen ---
+              precision    recall  f1-score   support
+
+     negatif      0.882     0.840     0.861      5265
+      netral      0.620     0.687     0.652      1507
+     positif      0.645     0.682     0.663      1527
+
+    accuracy                          0.783      8299
+   macro avg      0.716     0.736     0.725      8299
+weighted avg      0.791     0.783     0.786      8299
+
+         negatif  netral  positif
+negatif     4424     457      384
+netral       281    1036      190
+positif      309     177     1041
+--- sarcasm ---
+                precision    recall  f1-score   support
+
+      sarkasme      0.721     0.739     0.730      1134
+tidak_sarkasme      0.959     0.955     0.957      7165
+
+      accuracy                          0.925      8299
+     macro avg      0.840     0.847     0.843      8299
+  weighted avg      0.926     0.925     0.926      8299
+
+                sarkasme  tidak_sarkasme
+sarkasme             838             296
+tidak_sarkasme       325            6840
