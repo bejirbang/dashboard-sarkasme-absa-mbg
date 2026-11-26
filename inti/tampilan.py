@@ -128,43 +128,56 @@ def mulai_halaman():
     st.session_state["_n_kartu"] = 0
 
 
-# Key otomatis (kartu_1, kartu_2, ...) menjadi target CSS .st-key-kartu_* di tema alternatif.
+# Key otomatis (kartu_1, kartu_2, ...) menjadi target CSS .st-key-kartu_* di file tema.
 def kartu(induk=None, **kwargs):
     st.session_state["_n_kartu"] = st.session_state.get("_n_kartu", 0) + 1
     wadah = induk if induk is not None else st
     return wadah.container(border=True, key=f"kartu_{st.session_state['_n_kartu']}", **kwargs)
 
 
+# Tema merah (gaya Persona 5) adalah bawaan; tema biru (gaya Persona 3 Reload) pilihan.
+TEMA = {
+    "merah": (":material/local_fire_department: Merah", "tema_p5.css"),
+    "biru": (":material/water_drop: Biru", "tema_p3r.css"),
+}
+TEMA_BAWAAN = "merah"
+
+
 # Dibaca dari kunci simpanan, bukan kunci widget, agar tetap benar saat st.switch_page.
-def tema_alternatif() -> bool:
-    return bool(st.session_state.get("simpan_ganti_tema"))
-
-
-FILE_CSS_TEMA = Path(__file__).resolve().parent / "tema_alternatif.css"
+def tema_aktif() -> str:
+    return st.session_state.get("simpan_tema") or TEMA_BAWAAN
 
 
 def pasang_tema():
+    folder = Path(__file__).resolve().parent
     st.html(FILE_CSS_DASAR.read_text(encoding="utf-8"))
-    if tema_alternatif():
-        st.html(FILE_CSS_TEMA.read_text(encoding="utf-8"))
+    st.html((folder / TEMA[tema_aktif()][1]).read_text(encoding="utf-8"))
+    # Transisi antar menu dan efek klik. Skrip milik sendiri (tanpa input pengguna); tema ikut
+    # disisipkan agar skrip dijalankan ulang saat tema berganti.
+    with st.container(key="efek"):
+        skrip = (folder / "efek.js").read_text(encoding="utf-8").replace("__TEMA__", tema_aktif())
+        st.html(f"<script>{skrip}</script>", unsafe_allow_javascript=True)
 
 
 def baris_atas():
     with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
         banner_pengembangan()
-        st.session_state["ganti_tema"] = tema_alternatif()
-        st.toggle(
-            "Ganti tema",
-            key="ganti_tema",
+        st.session_state["tema"] = tema_aktif()
+        st.segmented_control(
+            "Tema",
+            list(TEMA),
+            format_func=lambda k: TEMA[k][0],
+            key="tema",
+            required=True,
             on_change=_simpan,
-            args=("ganti_tema",),
-            help="Beralih antara tema Nord dan tema merah-hitam-putih bergaya komik.",
+            args=("tema",),
+            label_visibility="collapsed",
         )
 
 
 FILE_CSS_DASAR = Path(__file__).resolve().parent / "dasar.css"
 FILE_MASKOT = Path(__file__).resolve().parent / "maskot.svg"
-# True untuk menampilkan maskot di panduan (hanya di tema alternatif).
+# True untuk menampilkan maskot di panduan (hanya di tema merah).
 TAMPILKAN_MASKOT = False
 
 # (pertanyaan, jawaban, halaman tujuan atau None, label tombol[, tab yang dibuka di halaman Performa])
@@ -180,12 +193,12 @@ PANDUAN = [
     ("Memprediksi banyak komentar dari file CSV", "Di bagian bawah **Coba model**, unggah CSV berkolom `text` (maks. 500 baris), tekan *Prediksi semua baris*, lalu unduh hasilnya.", "halaman/coba_model.py", "Buka coba model"),
     ("Memahami istilah (F1 macro, OOF, fold, threshold)", "Daftar istilah dan arti tiap aspek ada di halaman **Selamat datang**, bagian *Istilah*.", "halaman/selamat_datang.py", "Buka daftar istilah"),
     ("Mengetahui asal data dan alur penelitian", "Bagian *Alur penelitian* di halaman **Selamat datang** menjelaskan pengumpulan data, pelabelan, pelatihan model, dan evaluasi.", "halaman/selamat_datang.py", "Buka alur penelitian"),
-    ("Mengganti mode gelap/terang atau tema", "Mode gelap/terang: menu ⋮ di pojok kanan atas → *Settings*. Tema merah-hitam: nyalakan tombol **Ganti tema** di kanan atas halaman.", None, None),
+    ("Mengganti tema tampilan", "Pilih **Merah** (bawaan) atau **Biru** di tombol tema kanan atas halaman. Pilihan tetap tersimpan saat pindah halaman.", None, None),
 ]
 
 
 def _isi_panduan():
-    if TAMPILKAN_MASKOT and tema_alternatif():
+    if TAMPILKAN_MASKOT and tema_aktif() == "merah":
         with st.container(horizontal=True, vertical_alignment="center", gap="small", key="panduan_kepala"):
             st.image(str(FILE_MASKOT), width=104)
             st.markdown("**Yo! Mau ngapain hari ini?**  \nPilih tujuanmu, nanti kuantar ke menunya.")
@@ -226,7 +239,7 @@ def _isi_panduan():
 
 def tombol_panduan():
     with st.container(key="panduan", width="content"):
-        if TAMPILKAN_MASKOT and tema_alternatif():
+        if TAMPILKAN_MASKOT and tema_aktif() == "merah":
             with st.container(horizontal=True, vertical_alignment="bottom", gap="xsmall", key="panduan_maskot", width="content"):
                 st.markdown("**Butuh panduan?**")
                 st.image(str(FILE_MASKOT), width=128)

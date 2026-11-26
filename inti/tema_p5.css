@@ -1,0 +1,733 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800&display=swap');
+
+:root {
+  --t-merah: #e0102b;
+  --t-merah-tua: #7a0716;
+  --t-hitam: #0a0a0a;
+  --t-panel: #141414;
+  --t-panel-2: #1d1d1d;
+  --t-putih: #f5f5f5;
+  --t-abu: #b8b8b8;
+}
+
+[data-testid="stApp"], [data-testid="stAppViewContainer"] {
+  background-color: var(--t-hitam) !important;
+  background-image:
+    linear-gradient(115deg, transparent 0 62%, rgba(224, 16, 43, 0.92) 62% 66%, transparent 66% 68%, rgba(224, 16, 43, 0.35) 68% 69%, transparent 69%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1.1px, transparent 1.2px) !important;
+  background-size: 100% 520px, 12px 12px !important;
+  background-repeat: no-repeat, repeat !important;
+  background-attachment: fixed, fixed !important;
+  color: var(--t-putih);
+}
+[data-testid="stMain"], [data-testid="stMainBlockContainer"], [data-testid="stBottom"] > div { background: transparent !important; }
+
+[data-testid="stHeader"] {
+  background: var(--t-hitam) !important;
+  border-bottom: 4px solid var(--t-merah);
+}
+[data-testid="stHeader"] *, [data-testid="stTopNavLink"] * { color: var(--t-putih) !important; }
+[data-testid="stTopNavLink"] {
+  border-radius: 0 !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavLink"][aria-current="page"] {
+  background: var(--t-merah) !important;
+  transform: skewX(-10deg);
+}
+
+[data-testid="stApp"] [data-testid="stMarkdownContainer"],
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stApp"] [data-testid="stWidgetLabel"] p,
+[data-testid="stApp"] h1, [data-testid="stApp"] h2, [data-testid="stApp"] h3,
+[data-testid="stApp"] h4, [data-testid="stApp"] h5, [data-testid="stApp"] h6 {
+  color: var(--t-putih) !important;
+}
+[data-testid="stApp"] [data-testid="stCaptionContainer"],
+[data-testid="stApp"] [data-testid="stCaptionContainer"] p { color: var(--t-abu) !important; }
+[data-testid="stApp"] strong { color: #ffffff; }
+[data-testid="stApp"] a { color: #ff4d63 !important; }
+[data-testid="stApp"] hr { border-color: var(--t-merah) !important; }
+
+[data-testid="stApp"] h1 {
+  font-family: 'Anton', 'Barlow Condensed', sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff !important;
+  background: var(--t-merah);
+  display: inline-block;
+  padding: 0.12em 0.8em 0.08em 0.5em !important;
+  transform: skewX(-10deg) rotate(-1.5deg);
+  box-shadow: 7px 7px 0 var(--t-putih);
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 1.5% 90%);
+  margin-bottom: 0.3em !important;
+}
+[data-testid="stApp"] h1 * { color: #ffffff !important; }
+
+[data-testid="stApp"] h2, [data-testid="stApp"] h3, [data-testid="stApp"] h4, [data-testid="stApp"] h5 {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-testid="stApp"] h2, [data-testid="stApp"] h3 {
+  border-left: 10px solid var(--t-merah);
+  padding-left: 0.45em !important;
+}
+[data-testid="stHeadingDivider"] { background: var(--t-merah) !important; height: 3px !important; }
+
+[class*="st-key-kartu_"] {
+  background: var(--t-panel) !important;
+  border: 3px solid var(--t-putih) !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 var(--t-merah);
+  position: relative;
+}
+[class*="st-key-kartu_"]::before {
+  content: "";
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 26px; height: 26px;
+  background: var(--t-merah);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  z-index: 1;
+}
+[class*="st-key-kartu_"] [class*="st-key-kartu_"] { background: var(--t-panel-2) !important; box-shadow: 5px 5px 0 var(--t-merah-tua); }
+
+[data-testid="stMetric"] {
+  background: var(--t-panel) !important;
+  border: 2px solid var(--t-putih) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 var(--t-merah);
+}
+[class*="st-key-kartu_"] [data-testid="stMetric"] { box-shadow: 4px 4px 0 var(--t-merah-tua); }
+[data-testid="stMetricChart"] svg { background-color: transparent !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {
+  font-family: 'Anton', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  color: #ffffff !important;
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ff4d63 !important;
+}
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * { color: var(--t-abu) !important; }
+[data-testid="stMetricIcon"] { color: var(--t-merah) !important; }
+
+[data-testid="stApp"] button {
+  border-radius: 0 !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+[data-testid="stApp"] button[kind="secondary"], [data-testid="stApp"] button[kind="segmented_control"],
+[data-testid="stApp"] button[kind="pills"], [data-testid="stPopoverButton"] {
+  background: var(--t-hitam) !important;
+  border: 2px solid var(--t-putih) !important;
+  color: var(--t-putih) !important;
+}
+[data-testid="stApp"] button[kind="secondary"]:hover, [data-testid="stApp"] button[kind="segmented_control"]:hover,
+[data-testid="stPopoverButton"]:hover { border-color: var(--t-merah) !important; color: #ff4d63 !important; }
+[data-testid="stApp"] button[kind="primary"], [data-testid="stApp"] button[kind="primaryFormSubmit"],
+[data-testid="stApp"] button[kind="segmented_controlActive"], [data-testid="stApp"] button[kind="pillsActive"] {
+  background: var(--t-merah) !important;
+  border: 2px solid var(--t-putih) !important;
+  color: #ffffff !important;
+  box-shadow: 4px 4px 0 var(--t-putih);
+}
+[data-testid="stApp"] button[kind="primary"], [data-testid="stApp"] button[kind="primaryFormSubmit"] { transform: skewX(-8deg); }
+[data-testid="stApp"] button[kind="tertiary"], [data-testid="stApp"] button[kind="tertiary"] * { color: var(--t-putih) !important; }
+[data-testid="stApp"] button * { color: inherit !important; }
+
+[data-testid="stPageLink-NavLink"] {
+  border: 2px solid var(--t-putih);
+  border-radius: 0 !important;
+  background: var(--t-hitam);
+}
+[data-testid="stPageLink-NavLink"]:hover { background: var(--t-merah) !important; }
+[data-testid="stPageLink-NavLink"] * { color: var(--t-putih) !important; }
+[data-testid="stPageLink-NavLink"] p {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+button[data-variant="segmented_control"] {
+  background: var(--t-hitam) !important;
+  border: 2px solid var(--t-putih) !important;
+  border-radius: 0 !important;
+}
+button[data-variant="segmented_control"] p { color: var(--t-putih) !important; text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif !important; font-weight: 800 !important; letter-spacing: 0.05em; }
+button[data-variant="segmented_control"][aria-checked="true"] {
+  background: var(--t-merah) !important;
+  box-shadow: 3px 3px 0 var(--t-putih);
+  position: relative;
+  z-index: 1;
+}
+button[data-variant="segmented_control"][aria-checked="true"] p { color: #ffffff !important; }
+
+[data-testid="stCheckbox"] label:has(input[role="switch"]:checked) > div:first-of-type { background: var(--t-merah) !important; }
+[data-testid="stCheckbox"] label:has(input[role="switch"]) > div:first-of-type { border-radius: 0 !important; }
+[data-testid="stCheckbox"] label:has(input[role="switch"]) > div:first-of-type > div { border-radius: 0 !important; }
+
+[data-testid="stTab"] { border-radius: 0 !important; }
+[data-testid="stTab"] p { color: var(--t-abu) !important; font-family: 'Barlow Condensed', sans-serif !important; font-weight: 800 !important; text-transform: uppercase; }
+[data-testid="stTab"][aria-selected="true"] { background: var(--t-merah) !important; transform: skewX(-8deg); }
+[data-testid="stTab"][aria-selected="true"] p { color: #ffffff !important; }
+
+[data-testid="stPopoverBody"], [data-testid="stTopNavPopoverBody"] {
+  background: var(--t-panel) !important;
+  border: 3px solid var(--t-putih) !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 var(--t-merah);
+}
+[data-testid="stPopoverBody"] [data-testid="stWidgetLabel"] p { color: var(--t-putih) !important; }
+
+[data-testid="stAlertContainer"] {
+  background: var(--t-panel-2) !important;
+  border-radius: 0 !important;
+  border-left: 8px solid var(--t-merah) !important;
+}
+[data-testid="stAlertContainer"] *, [data-testid="stAlertContainer"] p { color: var(--t-putih) !important; }
+[data-testid="stExpander"] details { background: var(--t-panel-2) !important; border: 2px solid var(--t-putih) !important; border-radius: 0 !important; }
+[data-testid="stExpander"] summary * { color: var(--t-putih) !important; }
+[data-testid="stCode"] pre, [data-testid="stCode"] code { background: #000 !important; color: var(--t-putih) !important; border-radius: 0 !important; }
+
+[data-testid="stApp"] [data-baseweb="select"] > div, [data-testid="stApp"] [data-baseweb="input"],
+[data-testid="stApp"] [data-baseweb="textarea"], [data-testid="stApp"] textarea {
+  background: var(--t-putih) !important;
+  color: #111 !important;
+  border-radius: 0 !important;
+}
+[data-testid="stApp"] [data-baseweb="select"] *, [data-testid="stApp"] [data-baseweb="input"] input, [data-testid="stApp"] textarea { color: #111 !important; }
+[data-testid="stApp"] textarea::placeholder { color: #6b6b6b !important; }
+[data-testid="stFileUploaderDropzone"] { background: var(--t-panel-2) !important; border: 2px dashed var(--t-putih) !important; border-radius: 0 !important; }
+[data-testid="stFileUploaderDropzone"] * { color: var(--t-putih) !important; }
+
+[data-testid="stDataFrame"] { border: 2px solid var(--t-putih); }
+
+[data-testid="stIconMaterial"], span[role="img"][translate="no"] { font-family: 'Material Symbols Rounded' !important; text-transform: none !important; letter-spacing: normal !important; font-style: normal !important; }
+
+[data-testid="stTable"] table { background: transparent !important; border-color: var(--t-putih) !important; }
+[data-testid="stTable"] th {
+  background: var(--t-merah) !important;
+  color: #ffffff !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+[data-testid="stTable"] td { color: var(--t-putih) !important; border-color: rgba(255, 255, 255, 0.18) !important; }
+[data-testid="stTable"] tr:nth-child(even) td { background: rgba(255, 255, 255, 0.04) !important; }
+
+[data-testid="stMetric"] { padding: 0.65rem 0.85rem !important; }
+[data-testid="stMetricChart"] .mark-line path { stroke: var(--t-putih) !important; }
+[data-testid="stMetricChart"] .mark-area path { fill: rgba(224, 16, 43, 0.35) !important; }
+[data-testid="stMetricChart"] .mark-rect path { fill: var(--t-putih) !important; }
+
+[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipIcon"] * { color: var(--t-abu) !important; stroke: var(--t-abu); }
+.stMarkdownBadge {
+  background: var(--t-panel-2) !important;
+  color: var(--t-putih) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0 !important;
+}
+.stMarkdownBadge * { color: var(--t-putih) !important; }
+
+button[data-variant="segmented_control"] [data-testid="stIconMaterial"] { color: var(--t-putih) !important; }
+
+.st-key-hasil_kosong h2, .st-key-pembuat h2 { border-left: none !important; padding-left: 0 !important; color: var(--t-merah) !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes t-hantam {
+    0%   { transform: skewX(-8deg) scale(1); }
+    25%  { transform: skewX(-16deg) scale(0.9) rotate(-2deg); }
+    55%  { transform: skewX(-4deg) scale(1.07) rotate(1deg); }
+    80%  { transform: skewX(-9deg) scale(0.98); }
+    100% { transform: skewX(-8deg) scale(1); }
+  }
+  @keyframes t-kilat {
+    0%   { transform: translateX(-160%) skewX(-30deg); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateX(260%) skewX(-30deg); opacity: 0; }
+  }
+  @keyframes t-cincin {
+    0%   { box-shadow: 0 0 0 0 rgba(224, 16, 43, 0.85), 4px 4px 0 var(--t-putih); }
+    100% { box-shadow: 0 0 0 14px rgba(224, 16, 43, 0), 4px 4px 0 var(--t-putih); }
+  }
+  @keyframes t-letup {
+    0%   { transform: skewX(0) scale(1); }
+    35%  { transform: skewX(-14deg) scale(1.12); }
+    70%  { transform: skewX(-6deg) scale(0.97); }
+    100% { transform: skewX(-8deg) scale(1); }
+  }
+  @keyframes t-tebas {
+    0%   { transform: translateX(-60px) skewX(-25deg) rotate(-1.5deg); opacity: 0; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+    60%  { opacity: 1; }
+    100% { transform: skewX(-10deg) rotate(-1.5deg); opacity: 1; clip-path: polygon(0 0, 100% 0, 97% 100%, 1.5% 90%); }
+  }
+
+  [data-testid="stApp"] button,
+  [data-testid="stPageLink-NavLink"],
+  [data-testid="stTopNavLink"] {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s;
+  }
+
+  [data-testid="stApp"] button:hover:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:hover {
+    transform: skewX(-8deg) translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--t-merah);
+  }
+  [data-testid="stApp"] button[kind="primary"]:hover,
+  [data-testid="stApp"] button[kind="primaryFormSubmit"]:hover {
+    box-shadow: 7px 7px 0 var(--t-putih);
+  }
+
+  [data-testid="stApp"] button::after,
+  [data-testid="stPageLink-NavLink"]::after {
+    content: "";
+    position: absolute;
+    top: -20%; bottom: -20%; left: 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    transform: translateX(-160%) skewX(-30deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-testid="stApp"] button:active:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:active {
+    animation: t-hantam 0.32s cubic-bezier(.3, 1.6, .5, 1), t-cincin 0.45s ease-out;
+    background: var(--t-merah) !important;
+    color: #ffffff !important;
+  }
+  [data-testid="stApp"] button:active:not(:disabled)::after,
+  [data-testid="stPageLink-NavLink"]:active::after {
+    animation: t-kilat 0.35s ease-out;
+  }
+  [data-testid="stApp"] button:focus:not(:active):not(:disabled)::after {
+    animation: t-kilat 0.4s ease-out 1;
+  }
+
+  button[data-variant="segmented_control"][aria-checked="true"],
+  [data-testid="stTab"][aria-selected="true"] {
+    animation: t-letup 0.35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  button[data-variant="segmented_control"][aria-checked="true"]::after,
+  [data-testid="stTab"][aria-selected="true"]::after {
+    animation: t-kilat 0.45s ease-out;
+  }
+
+  [data-testid="stTopNavLink"][aria-current="page"] {
+    animation: t-letup 0.35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+
+  [data-testid="stApp"] h1 {
+    animation: t-tebas 0.45s cubic-bezier(.2, .9, .3, 1.2) both;
+  }
+}
+
+.st-key-panduan_tombol [data-testid="stPopoverButton"] {
+  background: var(--t-merah) !important;
+  border: 3px solid var(--t-putih) !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  box-shadow: 6px 6px 0 var(--t-putih) !important;
+  transform: skewX(-10deg);
+  font-family: 'Anton', sans-serif !important;
+  letter-spacing: 0.08em;
+}
+.st-key-panduan_tombol [data-testid="stPopoverButton"] * { color: #ffffff !important; }
+.st-key-panduan_maskot { margin-bottom: -0.4rem; pointer-events: none; }
+.st-key-panduan_maskot [data-testid="stImage"] { filter: drop-shadow(4px 4px 0 var(--t-merah)); }
+.st-key-panduan_maskot [data-testid="stMarkdownContainer"] {
+  background: var(--t-putih);
+  border: 3px solid var(--t-hitam);
+  padding: 0.35rem 0.7rem;
+  transform: skewX(-8deg) rotate(-3deg);
+  box-shadow: 4px 4px 0 var(--t-merah);
+  margin-bottom: 3.2rem;
+  position: relative;
+}
+.st-key-panduan_maskot [data-testid="stMarkdownContainer"] p,
+.st-key-panduan_maskot [data-testid="stMarkdownContainer"] strong {
+  color: var(--t-hitam) !important;
+  font-family: 'Anton', sans-serif !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.st-key-panduan_maskot [data-testid="stMarkdownContainer"]::after {
+  content: "";
+  position: absolute;
+  right: -14px; bottom: 8px;
+  border-left: 16px solid var(--t-hitam);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.st-key-panduan_kepala [data-testid="stMarkdownContainer"] {
+  background: var(--t-putih);
+  border: 3px solid var(--t-hitam);
+  padding: 0.45rem 0.7rem;
+  box-shadow: 4px 4px 0 var(--t-merah);
+  transform: skewX(-5deg);
+}
+.st-key-panduan_kepala [data-testid="stMarkdownContainer"] p { color: var(--t-hitam) !important; }
+.st-key-panduan_kepala [data-testid="stMarkdownContainer"] strong { color: var(--t-merah) !important; font-family: 'Anton', sans-serif !important; letter-spacing: 0.04em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes t-melayang {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+  @keyframes t-muncul {
+    0% { transform: translateY(40px) scale(0.6) rotate(-12deg); opacity: 0; }
+    70% { transform: translateY(-6px) scale(1.08) rotate(4deg); opacity: 1; }
+    100% { transform: translateY(0) scale(1) rotate(-2deg); }
+  }
+  .st-key-panduan_maskot [data-testid="stImage"] { animation: t-muncul 0.6s cubic-bezier(.3, 1.6, .5, 1) both, t-melayang 2.6s ease-in-out 0.6s infinite; }
+  .st-key-panduan_kepala [data-testid="stImage"] { animation: t-melayang 2.6s ease-in-out infinite; }
+}
+[data-testid="stPopoverBody"] [data-baseweb="select"] > div { background: var(--t-putih) !important; border-radius: 0 !important; }
+[data-testid="stPopoverBody"] [data-baseweb="select"] * { color: #111 !important; }
+/* ===================== Improvisasi P5R =====================
+   Referensi: tipografi surat tebusan (sampul album punk), merah sebagai satu-satunya warna identitas,
+   item terpilih dibalik warnanya (putih, teks hitam), motif bintang pecah, gerak cepat dengan overshoot. */
+
+::selection { background: var(--t-merah); color: #ffffff; }
+[data-testid="stMain"], body { scrollbar-color: var(--t-merah) var(--t-hitam); }
+
+/* Bintang halftone di latar: satu besar merah di kiri bawah, satu kecil putih di kanan atas. */
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+[data-testid="stAppViewContainer"]::before {
+  width: 560px; height: 560px;
+  left: -150px; bottom: -170px;
+  background: radial-gradient(rgba(224, 16, 43, 0.75) 1.8px, transparent 2px) 0 0 / 9px 9px;
+  opacity: 0.55;
+}
+[data-testid="stAppViewContainer"]::after {
+  width: 190px; height: 190px;
+  right: 4%; top: 84px;
+  background: radial-gradient(rgba(255, 255, 255, 0.6) 1.4px, transparent 1.6px) 0 0 / 7px 7px;
+  opacity: 0.35;
+}
+[data-testid="stMain"] { position: relative; z-index: 1; }
+
+/* Menu atas: item aktif dibalik jadi putih dengan bayangan merah. */
+[data-testid="stTopNavLink"][aria-current="page"] {
+  background: #ffffff !important;
+  transform: skewX(-10deg) rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--t-merah);
+}
+[data-testid="stApp"] [data-testid="stTopNavLink"][aria-current="page"] * { color: var(--t-hitam) !important; }
+
+/* Judul kartu sebagai potongan kertas surat tebusan. */
+[class*="st-key-kartu_"] [data-testid="stMarkdownContainer"] > p:only-child > strong:only-child {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--t-hitam) !important;
+  padding: 0.12em 0.6em;
+  transform: rotate(-1.5deg) skewX(-8deg);
+  box-shadow: 3px 3px 0 var(--t-merah);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+[class*="st-key-kartu_"] [data-testid="stMarkdownContainer"] > p:only-child > strong:only-child * { color: var(--t-hitam) !important; }
+[class*="st-key-kartu_"]:nth-of-type(even) [data-testid="stMarkdownContainer"] > p:only-child > strong:only-child { transform: rotate(1.2deg) skewX(-8deg); }
+
+/* Label metrik: huruf hitam di atas tempelan merah; angka bergaris bayangan merah. */
+[data-testid="stMetricLabel"] {
+  background: var(--t-merah);
+  padding: 0.05em 0.5em;
+  transform: skewX(-10deg);
+  width: fit-content !important;
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] [data-testid="stIconMaterial"],
+[data-testid="stMetricLabel"] [data-testid="stMetricIcon"], [data-testid="stMetricLabel"] [data-testid="stMetricIcon"] * { color: #ffffff !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { text-shadow: 3px 3px 0 var(--t-merah); }
+
+/* Tab aktif dibalik jadi putih. */
+[data-testid="stTab"][aria-selected="true"] { background: #ffffff !important; box-shadow: 3px 3px 0 var(--t-merah); }
+[data-testid="stApp"] [data-testid="stTab"][aria-selected="true"] p,
+[data-testid="stApp"] [data-testid="stTab"][aria-selected="true"] [data-testid="stIconMaterial"] { color: var(--t-hitam) !important; }
+
+/* Tabel: baris yang disorot dibalik warnanya. */
+[data-testid="stTable"] th { background: var(--t-hitam) !important; border-bottom: 3px solid var(--t-merah) !important; }
+[data-testid="stTable"] tr:hover td { background: #ffffff !important; color: var(--t-hitam) !important; }
+[data-testid="stApp"] [data-testid="stTable"] tr:hover td * { color: var(--t-hitam) !important; }
+
+/* Tombol sekunder: saat disorot dibalik jadi putih. */
+[data-testid="stApp"] button[kind="secondary"]:hover:not(:disabled),
+[data-testid="stPageLink-NavLink"]:hover { background: #ffffff !important; border-color: #ffffff !important; }
+[data-testid="stApp"] button[kind="secondary"]:hover:not(:disabled) *,
+[data-testid="stApp"] [data-testid="stPageLink-NavLink"]:hover * { color: var(--t-hitam) !important; }
+
+/* Banner sebagai kartu tantangan: bintang di pojok. */
+[data-testid="stAlertContainer"] { position: relative; overflow: visible !important; }
+[data-testid="stAlertContainer"]::after {
+  content: "★";
+  position: absolute;
+  right: -10px; top: -14px;
+  font-size: 28px;
+  color: var(--t-merah);
+  transform: rotate(14deg);
+  text-shadow: 2px 2px 0 #ffffff;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes t-masuk {
+    0%   { transform: translateX(-46px) skewX(-14deg); opacity: 0; clip-path: inset(0 100% 0 0); }
+    70%  { transform: translateX(4px) skewX(2deg); opacity: 1; }
+    100% { transform: none; opacity: 1; clip-path: inset(-40px -40px -40px -40px); }
+  }
+  @keyframes t-getar {
+    0%, 100% { transform: skewX(-8deg) translate(-2px, -2px); }
+    25% { transform: skewX(-8deg) translate(-3px, -1px) rotate(-1deg); }
+    75% { transform: skewX(-8deg) translate(-1px, -3px) rotate(1deg); }
+  }
+  @keyframes t-putar { to { transform: rotate(360deg); } }
+
+  [class*="st-key-kartu_"] { animation: t-masuk 0.42s cubic-bezier(.2, .9, .3, 1.1) both; }
+  .st-key-kartu_2 { animation-delay: 0.05s; }
+  .st-key-kartu_3 { animation-delay: 0.10s; }
+  .st-key-kartu_4 { animation-delay: 0.15s; }
+  .st-key-kartu_5 { animation-delay: 0.20s; }
+  .st-key-kartu_6 { animation-delay: 0.25s; }
+  .st-key-kartu_7 { animation-delay: 0.30s; }
+  .st-key-kartu_8 { animation-delay: 0.35s; }
+  .st-key-kartu_9 { animation-delay: 0.40s; }
+  .st-key-kartu_10 { animation-delay: 0.45s; }
+  .st-key-kartu_11 { animation-delay: 0.50s; }
+  .st-key-kartu_12 { animation-delay: 0.55s; }
+  [class*="st-key-kartu_"] [class*="st-key-kartu_"] { animation: none; }
+
+  [data-testid="stApp"] button[kind="secondary"]:hover:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:hover { animation: t-getar 0.18s steps(2) 2; }
+  [data-testid="stApp"] button:active:not(:disabled),
+  [data-testid="stPageLink-NavLink"]:active { animation: t-hantam 0.32s cubic-bezier(.3, 1.6, .5, 1), t-cincin 0.45s ease-out; }
+
+  [data-testid="stAppViewContainer"]::before { animation: t-putar 90s linear infinite; }
+  [data-testid="stAppViewContainer"]::after { animation: t-putar 60s linear infinite reverse; }
+}
+/* ===================== Transisi antar menu & efek tembakan (inti/efek.js) =====================
+   Lima varian, satu per halaman tujuan ([data-v], dipilih di efek.js):
+   1 sapuan (Selamat datang), 2 tirai (Ringkasan), 3 bintang (Distribusi), 4 belah (Performa), 5 palang (Coba model).
+   Semua: easing halus (ease-in-out), tanpa kilatan layar (aman untuk mata), bintang halftone di tengah.
+   Gerakan memakai vw/vh (bukan % lebar elemen) agar elemen sempit ikut keluar layar sepenuhnya.
+   Klik: kilatan moncong, lubang peluru beretak, gelombang kejut, serpihan, isi halaman bergetar. */
+#efek-transisi {
+  --p5-hitam: radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.4px) 0 0 / 11px 11px, var(--t-hitam);
+  --p5-ease: cubic-bezier(.65, 0, .35, 1);
+}
+
+#efek-transisi > b {
+  left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; z-index: 3;
+  background: radial-gradient(var(--t-putih) 2px, transparent 2.3px) 0 0 / 9px 9px, var(--t-merah);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  transform: scale(0) rotate(-120deg);
+  filter: drop-shadow(8px 8px 0 #000);
+}
+#efek-transisi.tutup > b { animation: p5-bintang-masuk 0.32s cubic-bezier(.3, 1.6, .5, 1) 0.3s both; }
+#efek-transisi.buka > b { animation: p5-bintang-keluar 0.22s ease-in both; }
+@keyframes p5-bintang-masuk { 0% { transform: scale(0) rotate(-120deg); } 70% { transform: scale(1.15) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes p5-bintang-keluar { from { transform: scale(1) rotate(0); opacity: 1; } to { transform: scale(2.4) rotate(40deg); opacity: 0; } }
+
+/* --- 1. Sapuan: bidang putih, merah, hitam miring dari kanan, keluar ke kiri; pita merah tengah. --- */
+#efek-transisi[data-v="1"] > i {
+  top: -10%; bottom: -10%; left: -25%; width: 150%;
+  transform: translateX(160vw) skewX(-20deg);
+  clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%, 3% 82%, 1% 63%, 5% 41%, 2% 20%);
+}
+#efek-transisi[data-v="1"] > i:nth-child(1) { background: var(--t-merah-tua); box-shadow: -6px 0 0 var(--t-putih); }
+#efek-transisi[data-v="1"] > i:nth-child(2) { background: var(--t-merah); }
+#efek-transisi[data-v="1"] > i:nth-child(3) { background: var(--p5-hitam); }
+#efek-transisi[data-v="1"] > i:nth-child(4) { left: 38%; width: 16%; background: var(--t-merah); clip-path: none; box-shadow: -10px 0 0 var(--t-putih); }
+@keyframes p5-v1-tutup { from { transform: translateX(160vw) skewX(-20deg); } to { transform: translateX(0) skewX(-20deg); } }
+@keyframes p5-v1-buka { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(-170vw) skewX(-20deg); } }
+#efek-transisi.tutup[data-v="1"] > i { animation: p5-v1-tutup 0.38s var(--p5-ease) both; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(2) { animation-delay: 0.05s; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(3) { animation-delay: 0.1s; }
+#efek-transisi.tutup[data-v="1"] > i:nth-child(4) { animation-delay: 0.18s; }
+#efek-transisi.buka[data-v="1"] > i { animation: p5-v1-buka 0.42s var(--p5-ease) both; }
+#efek-transisi.buka[data-v="1"] > i:nth-child(3) { animation-delay: 0.04s; }
+#efek-transisi.buka[data-v="1"] > i:nth-child(2) { animation-delay: 0.09s; }
+#efek-transisi.buka[data-v="1"] > i:nth-child(1) { animation-delay: 0.14s; }
+
+/* --- 2. Tirai: tiga bilah tegak jatuh dari atas berurutan, lalu jatuh ke bawah; garis merah menebas mendatar. --- */
+#efek-transisi[data-v="2"] > i { top: -15%; height: 130%; transform: translateY(-140vh) skewX(-12deg); }
+#efek-transisi[data-v="2"] > i:nth-child(1) { left: -12%; width: 46%; background: var(--p5-hitam); box-shadow: 10px 0 0 var(--t-putih); }
+#efek-transisi[data-v="2"] > i:nth-child(2) { left: 28%; width: 44%; background: var(--t-merah); box-shadow: 10px 0 0 var(--t-hitam); }
+#efek-transisi[data-v="2"] > i:nth-child(3) { left: 64%; width: 50%; background: var(--p5-hitam); box-shadow: -10px 0 0 var(--t-putih); }
+#efek-transisi[data-v="2"] > i:nth-child(4) {
+  left: -5%; width: 110%; top: 46%; height: 9%;
+  background: var(--t-merah); box-shadow: 0 6px 0 var(--t-putih);
+  transform: skewY(-4deg) scaleX(0); transform-origin: left center;
+}
+@keyframes p5-v2-turun { from { transform: translateY(-140vh) skewX(-12deg); } to { transform: translateY(0) skewX(-12deg); } }
+@keyframes p5-v2-jatuh { from { transform: translateY(0) skewX(-12deg); } to { transform: translateY(150vh) skewX(-12deg); } }
+@keyframes p5-v2-tebas-masuk { from { transform: skewY(-4deg) scaleX(0); } to { transform: skewY(-4deg) scaleX(1); } }
+@keyframes p5-v2-tebas-keluar { from { transform: translateX(0) skewY(-4deg); } to { transform: translateX(120vw) skewY(-4deg); } }
+#efek-transisi.tutup[data-v="2"] > i { animation: p5-v2-turun 0.46s var(--p5-ease) both; }
+#efek-transisi.tutup[data-v="2"] > i:nth-child(2) { animation-delay: 0.05s; }
+#efek-transisi.tutup[data-v="2"] > i:nth-child(3) { animation-delay: 0.1s; }
+#efek-transisi.tutup[data-v="2"] > i:nth-child(4) { animation: p5-v2-tebas-masuk 0.3s var(--p5-ease) 0.3s both; }
+#efek-transisi.buka[data-v="2"] > i { animation: p5-v2-jatuh 0.48s var(--p5-ease) both; }
+#efek-transisi.buka[data-v="2"] > i:nth-child(2) { animation-delay: 0.05s; }
+#efek-transisi.buka[data-v="2"] > i:nth-child(3) { animation-delay: 0.1s; }
+#efek-transisi.buka[data-v="2"] > i:nth-child(4) { animation: p5-v2-tebas-keluar 0.34s var(--p5-ease) both; }
+
+/* --- 3. Bintang: bintang raksasa merah lalu hitam tumbuh berputar dari titik klik; saat dibuka meluncur bersama ke kanan bawah. --- */
+#efek-transisi[data-v="3"] > i:nth-child(1), #efek-transisi[data-v="3"] > i:nth-child(2) {
+  left: var(--x, 50%); top: var(--y, 50%);
+  width: 800vmax; height: 800vmax; margin: -400vmax 0 0 -400vmax;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  transform: scale(0) rotate(-90deg);
+}
+#efek-transisi[data-v="3"] > i:nth-child(1) { background: var(--t-merah); }
+#efek-transisi[data-v="3"] > i:nth-child(2) { background: var(--p5-hitam); }
+#efek-transisi[data-v="3"] > i:nth-child(3), #efek-transisi[data-v="3"] > i:nth-child(4) { display: none; }
+@keyframes p5-v3-tumbuh { from { transform: scale(0) rotate(-90deg); } to { transform: scale(1) rotate(0); } }
+@keyframes p5-v3-susut { from { transform: translate(0, 0) scale(1) rotate(0); } to { transform: translate(320vmax, 320vmax) scale(1) rotate(25deg); } }
+#efek-transisi.tutup[data-v="3"] > i:nth-child(1) { animation: p5-v3-tumbuh 0.42s var(--p5-ease) both; }
+#efek-transisi.tutup[data-v="3"] > i:nth-child(2) { animation: p5-v3-tumbuh 0.42s var(--p5-ease) 0.07s both; }
+#efek-transisi.buka[data-v="3"] > i:nth-child(2) { animation: p5-v3-susut 0.5s cubic-bezier(.55, 0, .45, 1) both; }
+#efek-transisi.buka[data-v="3"] > i:nth-child(1) { animation: p5-v3-susut 0.5s cubic-bezier(.55, 0, .45, 1) 0.08s both; }
+
+/* --- 4. Belah: segitiga hitam dari kiri atas dan merah dari kanan bawah beradu; saat dibuka mundur ke arah datang. --- */
+#efek-transisi[data-v="4"] > i:nth-child(1) { inset: 0; background: var(--p5-hitam); clip-path: polygon(0 0, 106% 0, 0 106%); transform: translate(-100vw, -100vh); }
+#efek-transisi[data-v="4"] > i:nth-child(2) { inset: 0; background: var(--t-merah); clip-path: polygon(100% -6%, 100% 100%, -6% 100%); transform: translate(100vw, 100vh); }
+#efek-transisi[data-v="4"] > i:nth-child(3) {
+  inset: 0; opacity: 0;
+  background: linear-gradient(to bottom right, transparent calc(50% - 4px), var(--t-putih) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px));
+}
+#efek-transisi[data-v="4"] > i:nth-child(4) { display: none; }
+@keyframes p5-v4-kiri { from { transform: translate(-100vw, -100vh); } to { transform: translate(0, 0); } }
+@keyframes p5-v4-kanan { from { transform: translate(100vw, 100vh); } to { transform: translate(0, 0); } }
+@keyframes p5-v4-kiri-keluar { from { transform: translate(0, 0); } to { transform: translate(-100vw, -100vh); } }
+@keyframes p5-v4-kanan-keluar { from { transform: translate(0, 0); } to { transform: translate(100vw, 100vh); } }
+@keyframes p5-v4-garis { from { opacity: 0; } to { opacity: 0.85; } }
+@keyframes p5-v4-garis-keluar { from { opacity: 0.85; } to { opacity: 0; } }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(1) { animation: p5-v4-kiri 0.4s var(--p5-ease) both; }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(2) { animation: p5-v4-kanan 0.4s var(--p5-ease) 0.04s both; }
+#efek-transisi.tutup[data-v="4"] > i:nth-child(3) { animation: p5-v4-garis 0.25s ease-out 0.38s both; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(1) { animation: p5-v4-kiri-keluar 0.46s var(--p5-ease) 0.08s both; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(2) { animation: p5-v4-kanan-keluar 0.46s var(--p5-ease) 0.08s both; }
+#efek-transisi.buka[data-v="4"] > i:nth-child(3) { animation: p5-v4-garis-keluar 0.15s ease-in both; }
+
+/* --- 5. Palang: empat pita mendatar bergantian dari kiri/kanan, lalu lanjut keluar ke sisi seberang. --- */
+#efek-transisi[data-v="5"] > i { left: -10%; width: 120%; height: 34%; box-shadow: 0 7px 0 var(--t-putih); }
+#efek-transisi[data-v="5"] > i:nth-child(1) { top: -16%; background: var(--p5-hitam); transform: translateX(-130vw) skewY(-5deg); }
+#efek-transisi[data-v="5"] > i:nth-child(2) { top: 14%; background: var(--t-merah); transform: translateX(130vw) skewY(-5deg); }
+#efek-transisi[data-v="5"] > i:nth-child(3) { top: 44%; background: var(--p5-hitam); transform: translateX(-130vw) skewY(-5deg); }
+#efek-transisi[data-v="5"] > i:nth-child(4) { top: 74%; height: 44%; background: var(--t-merah); transform: translateX(130vw) skewY(-5deg); }
+@keyframes p5-v5-dari-kiri { from { transform: translateX(-130vw) skewY(-5deg); } to { transform: translateX(0) skewY(-5deg); } }
+@keyframes p5-v5-dari-kanan { from { transform: translateX(130vw) skewY(-5deg); } to { transform: translateX(0) skewY(-5deg); } }
+@keyframes p5-v5-ke-kanan { from { transform: translateX(0) skewY(-5deg); } to { transform: translateX(130vw) skewY(-5deg); } }
+@keyframes p5-v5-ke-kiri { from { transform: translateX(0) skewY(-5deg); } to { transform: translateX(-130vw) skewY(-5deg); } }
+#efek-transisi.tutup[data-v="5"] > i:nth-child(odd) { animation: p5-v5-dari-kiri 0.38s var(--p5-ease) both; }
+#efek-transisi.tutup[data-v="5"] > i:nth-child(even) { animation: p5-v5-dari-kanan 0.38s var(--p5-ease) both; }
+#efek-transisi.buka[data-v="5"] > i:nth-child(odd) { animation: p5-v5-ke-kanan 0.42s var(--p5-ease) both; }
+#efek-transisi.buka[data-v="5"] > i:nth-child(even) { animation: p5-v5-ke-kiri 0.42s var(--p5-ease) both; }
+#efek-transisi[data-v="5"] > i:nth-child(2) { animation-delay: 0.04s !important; }
+#efek-transisi[data-v="5"] > i:nth-child(3) { animation-delay: 0.08s !important; }
+#efek-transisi[data-v="5"] > i:nth-child(4) { animation-delay: 0.12s !important; }
+
+/* --- Kutipan "Take your time..." ala surat tebusan di kanan header --- */
+#kutipan-tema .kutipan-teks > span {
+  display: inline-block;
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  padding: 3px 4px 2px;
+  text-transform: uppercase;
+  transform: rotate(var(--putar));
+  margin: 0 -1px;
+}
+#kutipan-tema .kutipan-teks > .putih { background: var(--t-putih); color: var(--t-hitam); }
+#kutipan-tema .kutipan-teks > .hitam { background: var(--t-hitam); color: var(--t-putih); outline: 1.5px solid var(--t-putih); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 19px; }
+#kutipan-tema .kutipan-teks > .merah { background: var(--t-merah); color: #ffffff; font-size: 15px; }
+#kutipan-tema .kutipan-teks > .polos { color: var(--t-merah); text-shadow: 1px 1px 0 var(--t-putih); font-size: 21px; }
+#kutipan-tema .kutipan-teks > .spasi { width: 9px; padding: 0; background: none; }
+#kutipan-tema .kutipan-titik > span {
+  width: 7px; height: 7px; margin-left: 5px;
+  background: var(--t-merah); outline: 1.5px solid var(--t-putih);
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes p5-huruf-getar { 0%, 100% { transform: rotate(var(--putar)) translateY(0); } 40% { transform: rotate(calc(var(--putar) * -1)) translateY(-3px); } 70% { transform: rotate(var(--putar)) translateY(1px); } }
+  /* Huruf bergetar bergiliran sekali setiap siklus titik (2 detik), seperti kursor menu P5. */
+  #kutipan-tema .kutipan-teks > span { animation: p5-huruf-getar 2s steps(3) calc(var(--i) * 0.04s) infinite; }
+}
+
+/* Efek tembakan */
+.efek-klik > b {
+  width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  background: radial-gradient(circle, #ff9aa6 0 18%, var(--t-merah) 45%, var(--t-merah-tua) 75%);
+  clip-path: polygon(50% 0, 58% 32%, 85% 15%, 68% 42%, 100% 50%, 68% 58%, 85% 85%, 58% 68%, 50% 100%, 42% 68%, 15% 85%, 32% 58%, 0 50%, 32% 42%, 15% 15%, 42% 32%);
+  animation: p5-kilat 0.2s ease-out both;
+}
+.efek-klik > i {
+  width: 90px; height: 90px; margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #000 0 6px, #ffffff 6.5px 8px, transparent 8.5px),
+    repeating-conic-gradient(from 8deg, rgba(255, 255, 255, 0.95) 0 1.6deg, transparent 1.6deg 34deg);
+  -webkit-mask: radial-gradient(circle, #000 0 26%, rgba(0, 0, 0, 0.85) 40%, transparent 70%);
+          mask: radial-gradient(circle, #000 0 26%, rgba(0, 0, 0, 0.85) 40%, transparent 70%);
+  filter: drop-shadow(2px 2px 0 var(--t-merah));
+  animation: p5-lubang 1.3s ease-out both;
+}
+.efek-klik > em {
+  width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 4px solid var(--t-merah);
+  box-shadow: 0 0 0 3px #ffffff;
+  animation: p5-kejut 0.38s cubic-bezier(.2, .8, .3, 1) both;
+}
+.efek-klik > s {
+  width: 12px; height: 6px; margin: -3px 0 0 0;
+  background: var(--t-putih);
+  clip-path: polygon(0 50%, 100% 0, 80% 100%);
+  animation: p5-serpih 0.36s cubic-bezier(.2, .8, .3, 1) both;
+}
+.efek-klik > s:nth-of-type(even) { background: var(--t-merah); }
+
+@keyframes p5-kilat { 0% { transform: scale(0.3) rotate(0); opacity: 0.9; } 45% { transform: scale(1) rotate(12deg); opacity: 0.9; } 100% { transform: scale(0.7) rotate(20deg); opacity: 0; } }
+@keyframes p5-lubang { 0% { transform: scale(0.3); opacity: 0; } 12% { transform: scale(1.1); opacity: 1; } 22% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes p5-kejut { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@keyframes p5-serpih { from { transform: rotate(var(--a)) translateX(6px); opacity: 1; } to { transform: rotate(var(--a)) translateX(var(--d)) scale(0.4); opacity: 0; } }
+@keyframes p5-getar-isi {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px) rotate(-0.3deg); }
+  40% { transform: translate(5px, -4px) rotate(0.3deg); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+.st-key-tema_alt.efek-getar { animation: p5-getar-isi 0.22s steps(5) both; }
+</style>
