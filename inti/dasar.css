@@ -15,4 +15,35 @@
   font-weight: 600;
 }
 .st-key-panduan_tombol [data-testid="stPopoverButton"]:hover { transform: translateY(-2px); }
+
+/* Wadah skrip efek (inti/efek.js): tidak memakan ruang. */
+.st-key-efek { display: none !important; }
+[data-testid="stElementContainer"]:has(> .st-key-efek), [data-testid="stLayoutWrapper"]:has(> .st-key-efek) { display: none !important; }
+
+/* Kerangka lapisan transisi antar menu; bentuk dan gerak ada di file tema. */
+#efek-transisi { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; visibility: hidden; }
+#efek-transisi.tutup, #efek-transisi.buka { visibility: visible; }
+#efek-transisi > * { position: absolute; display: block; }
+/* Efek klik: titik pusat di posisi kursor. */
+.efek-klik { position: fixed; width: 0; height: 0; z-index: 2147483001; pointer-events: none; }
+.efek-klik > * { position: absolute; display: block; left: 0; top: 0; text-decoration: none; }
+/* Selama layar tertutup, animasi masuk halaman ditahan agar baru main saat dibuka. */
+html[data-transisi="tutup"] .st-key-tema_alt, html[data-transisi="tutup"] .st-key-tema_alt * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { #efek-transisi, .efek-klik { display: none !important; } }
+
+/* Kutipan khas tema di kanan header (dibuat oleh inti/efek.js). Gaya huruf ada di file tema.
+   Titik muncul satu per satu pada 0,5 / 1,0 / 1,5 detik, lalu berulang tiap 2 detik. */
+#kutipan-tema { position: fixed; top: 13px; right: 64px; z-index: 2147482000; pointer-events: none; display: flex; align-items: flex-end; gap: 2px; }
+#kutipan-tema .kutipan-teks { display: inline-flex; align-items: flex-end; white-space: nowrap; }
+#kutipan-tema .kutipan-titik { display: inline-flex; align-items: flex-end; padding-bottom: 4px; }
+#kutipan-tema .kutipan-titik > span { display: inline-block; opacity: 0; }
+@keyframes kutipan-titik-1 { 0%, 24.9% { opacity: 0; } 25%, 100% { opacity: 1; } }
+@keyframes kutipan-titik-2 { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes kutipan-titik-3 { 0%, 74.9% { opacity: 0; } 75%, 100% { opacity: 1; } }
+#kutipan-tema .kutipan-titik > span:nth-child(1) { animation: kutipan-titik-1 2s linear infinite; }
+#kutipan-tema .kutipan-titik > span:nth-child(2) { animation: kutipan-titik-2 2s linear infinite; }
+#kutipan-tema .kutipan-titik > span:nth-child(3) { animation: kutipan-titik-3 2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #kutipan-tema .kutipan-titik > span { animation: none !important; opacity: 1; } }
+@media (max-width: 1100px) { #kutipan-tema { display: none; } }
+
 </style>
