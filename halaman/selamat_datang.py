@@ -97,7 +97,7 @@ with kiri:
         """
 - **Filter**: tombol :material/tune: **Filter** di kanan atas halaman Distribusi dan Performa. Filter tetap berlaku saat pindah halaman.
 - **Detail grafik**: arahkan kursor ke batang atau titik untuk melihat angka persisnya. Klik item di legenda untuk menyembunyikan atau menampilkan kelasnya.
-- **Mode gelap/terang**: menu :material/more_vert: di pojok kanan atas → *Settings* → pilih *Light*, *Dark*, atau ikuti sistem.
+- **Tema**: pilih :material/local_fire_department: **Merah** (bawaan) atau :material/water_drop: **Biru** di kanan atas halaman.
 - **Angka** memakai format Indonesia: titik untuk ribuan, koma untuk desimal.
 """
     )
