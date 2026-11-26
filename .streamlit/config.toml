@@ -1,12 +1,81 @@
 [theme]
-base = "light"
-primaryColor = "#3d6f99"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f6f9"
-textColor = "#1f2933"
-borderColor = "#dde2e8"
 showWidgetBorder = true
-baseRadius = "medium"
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontWeight = 600
+linkUnderline = false
+paddingTop = "2rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#5e81ac"
+backgroundColor = "#f6f8fb"
+secondaryBackgroundColor = "#e5e9f0"
+codeBackgroundColor = "#e5e9f0"
+textColor = "#2e3440"
+linkColor = "#5e81ac"
+borderColor = "#d8dee9"
+codeTextColor = "#2e3440"
+grayColor = "#4c566a"
+blueColor = "#5e81ac"
+greenColor = "#6f8f5a"
+yellowColor = "#b58a2c"
+orangeColor = "#c06b4f"
+redColor = "#bf616a"
+violetColor = "#8f6b8a"
+chartCategoricalColors = ["#5e81ac", "#88c0d0", "#a3be8c", "#ebcb8b", "#d08770", "#bf616a", "#b48ead"]
+dataframeBorderColor = "#d8dee9"
+dataframeHeaderBackgroundColor = "#e5e9f0"
+dataframeHeaderTextColor = "#2e3440"
+
+[theme.dark]
+primaryColor = "#5e81ac"
+backgroundColor = "#2e3440"
+secondaryBackgroundColor = "#3b4252"
+codeBackgroundColor = "#3b4252"
+textColor = "#eceff4"
+linkColor = "#88c0d0"
+borderColor = "#4c566a"
+codeTextColor = "#d8dee9"
+grayColor = "#d8dee9"
+blueColor = "#81a1c1"
+greenColor = "#a3be8c"
+yellowColor = "#ebcb8b"
+orangeColor = "#d08770"
+redColor = "#bf616a"
+violetColor = "#b48ead"
+chartCategoricalColors = ["#88c0d0", "#81a1c1", "#a3be8c", "#ebcb8b", "#d08770", "#bf616a", "#b48ead"]
+dataframeBorderColor = "#4c566a"
+dataframeHeaderBackgroundColor = "#3b4252"
+dataframeHeaderTextColor = "#eceff4"
+
+[theme.light.sidebar]
+backgroundColor = "#eceff4"
+secondaryBackgroundColor = "#e5e9f0"
+codeBackgroundColor = "#e5e9f0"
+textColor = "#2e3440"
+linkColor = "#5e81ac"
+borderColor = "#d8dee9"
+codeTextColor = "#2e3440"
+primaryColor = "#5e81ac"
+
+[theme.dark.sidebar]
+backgroundColor = "#3b4252"
+secondaryBackgroundColor = "#434c5e"
+codeBackgroundColor = "#434c5e"
+textColor = "#eceff4"
+linkColor = "#88c0d0"
+borderColor = "#4c566a"
+codeTextColor = "#d8dee9"
+primaryColor = "#5e81ac"
 
 [client]
 toolbarMode = "minimal"
