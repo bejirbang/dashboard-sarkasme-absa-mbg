@@ -25,24 +25,38 @@ WARNA = {
     "umum": "#88c0d0",
 }
 
-WARNA_AKSEN = "#d08770"
-WARNA_UTAMA = "#5e81ac"
 WARNA_NETRAL = "#8f9bb3"
 TEKS_GELAP = "#2e3440"
 TEKS_TERANG = "#eceff4"
 
 
-def tema_alt() -> bool:
-    return bool(st.session_state.get("simpan_ganti_tema"))
+# Gaya grafik per tema (lihat TEMA di inti/tampilan.py).
+GAYA_TEMA = {
+    "merah": dict(
+        teks="#f5f5f5",
+        garis="rgba(255, 255, 255, 0.14)",
+        font="Barlow Condensed, Inter, sans-serif",
+        hover_latar="#0a0a0a",
+        aksen="#e0102b",
+        titik="#f5f5f5",
+        skala=[[0, "#1d1d1d"], [1, "#e0102b"]],
+        palet=["#6b6b6b", "#e0102b", "#f5f5f5", "#ff6b7d", "#9e9e9e", "#7a0716"],
+    ),
+    "biru": dict(
+        teks="#eaf6ff",
+        garis="rgba(120, 220, 255, 0.16)",
+        font="Exo 2, Inter, sans-serif",
+        hover_latar="#04154a",
+        aksen="#4fd8ff",
+        titik="#eaf6ff",
+        skala=[[0, "#06235e"], [1, "#2fb8ff"]],
+        palet=["#5b77a8", "#4fd8ff", "#eaf6ff", "#1f6fe5", "#a8f0ff", "#2a3f8f"],
+    ),
+}
 
 
-def gelap() -> bool:
-    if tema_alt():
-        return True
-    try:
-        return st.context.theme.type == "dark"
-    except Exception:
-        return False
+def gaya_tema() -> dict:
+    return GAYA_TEMA.get(st.session_state.get("simpan_tema"), GAYA_TEMA["merah"])
 
 
 def rapikan(nilai: str) -> str:
@@ -78,17 +92,16 @@ def _gaya(fig: go.Figure, tinggi: int = 360, legenda: bool = True) -> go.Figure:
         hoverlabel=dict(font_size=13),
         bargap=0.25,
     )
-    if tema_alt():
-        garis = "rgba(255, 255, 255, 0.14)"
-        fig.update_layout(
-            font=dict(color="#f5f5f5", family="Barlow Condensed, Inter, sans-serif", size=14),
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            hoverlabel=dict(bgcolor="#0a0a0a", bordercolor="#e0102b", font_color="#f5f5f5"),
-            legend_font_color="#f5f5f5",
-        )
-        fig.update_xaxes(gridcolor=garis, zerolinecolor=garis, linecolor="#f5f5f5", tickfont_color="#f5f5f5", title_font_color="#f5f5f5")
-        fig.update_yaxes(gridcolor=garis, zerolinecolor=garis, linecolor="#f5f5f5", tickfont_color="#f5f5f5", title_font_color="#f5f5f5")
+    t = gaya_tema()
+    fig.update_layout(
+        font=dict(color=t["teks"], family=t["font"], size=14),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        hoverlabel=dict(bgcolor=t["hover_latar"], bordercolor=t["aksen"], font_color=t["teks"]),
+        legend_font_color=t["teks"],
+    )
+    for sumbu in (fig.update_xaxes, fig.update_yaxes):
+        sumbu(gridcolor=t["garis"], zerolinecolor=t["garis"], linecolor=t["teks"], tickfont_color=t["teks"], title_font_color=t["teks"])
     return fig
 
 
@@ -191,8 +204,8 @@ def confusion(df: pd.DataFrame, label: str, prediksi: str, normal: bool, tinggi:
             y=nama,
             text=teks,
             texttemplate="%{text}",
-            colorscale=[[0, "#1d1d1d"], [1, "#e0102b"]] if tema_alt() else [[0, "#3b4252"], [1, "#5e81ac"]] if gelap() else [[0, "#eef1f6"], [1, "#88c0d0"]],
-            textfont=dict(color=TEKS_TERANG if gelap() else TEKS_GELAP),
+            colorscale=gaya_tema()["skala"],
+            textfont=dict(color=TEKS_TERANG),
             xgap=2,
             ygap=2,
             showscale=False,
@@ -213,14 +226,14 @@ def titik_per_fold(per_fold: pd.DataFrame, kolom: dict, tinggi: int = 360) -> go
             x=[judul] * len(per_fold),
             y=per_fold[k],
             mode="markers",
-            marker=dict(size=12, color="#f5f5f5" if tema_alt() else "#88c0d0" if gelap() else WARNA_UTAMA, opacity=0.9, line=dict(width=0)),
+            marker=dict(size=12, color=gaya_tema()["titik"], opacity=0.9, line=dict(width=0)),
             text=[f"Fold {f}" for f in per_fold["fold"]],
             hovertemplate="%{text}: %{y:.3f}<extra></extra>",
             showlegend=False,
         )
         rata = per_fold[k].mean()
-        fig.add_shape(type="line", x0=i - 0.3, x1=i + 0.3, y0=rata, y1=rata, line=dict(color="#e0102b" if tema_alt() else WARNA_AKSEN, width=3))
-    fig.add_scatter(x=[None], y=[None], mode="lines", line=dict(color="#e0102b" if tema_alt() else WARNA_AKSEN, width=3), name="Rata-rata 5 fold")
+        fig.add_shape(type="line", x0=i - 0.3, x1=i + 0.3, y0=rata, y1=rata, line=dict(color=gaya_tema()["aksen"], width=3))
+    fig.add_scatter(x=[None], y=[None], mode="lines", line=dict(color=gaya_tema()["aksen"], width=3), name="Rata-rata 5 fold")
     fig.update_xaxes(categoryorder="array", categoryarray=nama)
     fig.update_yaxes(title="Skor", tickformat=".2f")
     return _gaya(fig, tinggi)
@@ -228,11 +241,7 @@ def titik_per_fold(per_fold: pd.DataFrame, kolom: dict, tinggi: int = 360) -> go
 
 def perbandingan_run(tabel: pd.DataFrame, tinggi: int = 420) -> go.Figure:
     fig = go.Figure()
-    palet = (
-        ["#6b6b6b", "#e0102b", "#f5f5f5", "#ff6b7d", "#9e9e9e", "#7a0716"]
-        if tema_alt()
-        else [WARNA_NETRAL, WARNA_UTAMA, "#88c0d0", "#b48ead", "#ebcb8b", "#d08770"]
-    )
+    palet = gaya_tema()["palet"]
     for warna, (run, bagian) in zip(palet, tabel.groupby("run", sort=False)):
         fig.add_bar(
             x=bagian["metrik"],
@@ -288,7 +297,7 @@ def donat(df: pd.DataFrame, label: str, tinggi: int = 260) -> go.Figure:
             hovertemplate="%{label}: %{value:,} (%{percent:.1%})<extra></extra>",
         )
     )
-    fig.add_annotation(text=f"<b>{angka(int(hit.sum()))}</b><br><span style='font-size:11px'>komentar</span>", showarrow=False, font=dict(size=18, color="#f5f5f5" if tema_alt() else None))
+    fig.add_annotation(text=f"<b>{angka(int(hit.sum()))}</b><br><span style='font-size:11px'>komentar</span>", showarrow=False, font=dict(size=18, color=gaya_tema()["teks"]))
     fig = _gaya(fig, tinggi)
     fig.update_layout(legend=dict(orientation="h", yanchor="top", y=-0.02, xanchor="center", x=0.5), margin=dict(l=10, r=10, t=10, b=10))
     return fig
