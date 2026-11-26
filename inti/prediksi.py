@@ -1,5 +1,3 @@
-"""Unduh model final dari Hugging Face, muat sekali per server, lalu prediksi kalimat baru."""
-
 import json
 import os
 from pathlib import Path
@@ -15,6 +13,8 @@ from inti.preprocessing import Preprocessor, muat_kamus, muat_kamus_emoji
 REPO_HF = "clashlayer/sarcasm-absa-mbg"
 TUGAS = ["aspect", "sentimen", "sarcasm"]
 UKURAN_BATCH = 32
+# Sama dengan threshold evaluasi 5-fold; threshold_sarkasme (0,4) di konfigurasi.json sengaja tidak dipakai.
+THRESHOLD_SARKASME = 0.5
 
 
 def _token_hf() -> str | None:
@@ -28,10 +28,6 @@ def _token_hf() -> str | None:
 
 @st.cache_resource(show_spinner="Mengunduh model dari Hugging Face (sekali per server)...")
 def folder_model() -> Path:
-    """Folder berisi model.safetensors, konfigurasi.json, tokenizer, dan kamus.
-
-    `MODEL_DIR` (variabel lingkungan) dipakai untuk uji lokal tanpa unduh, mis. folder model_final/ di repo TA.
-    """
     lokal = os.environ.get("MODEL_DIR")
     if lokal:
         return Path(lokal)
@@ -65,10 +61,9 @@ def muat_model() -> dict:
 
 
 def prediksi(teks: list[str], progres=None) -> list[dict]:
-    """Prediksi daftar kalimat. Tiap hasil: text_model, label per tugas, probabilitas tiap kelas."""
     m = muat_model()
     kelas = m["kelas"]
-    threshold = float(m["konfigurasi"]["threshold_sarkasme"])
+    threshold = THRESHOLD_SARKASME
     idx_sarkasme = kelas["sarcasm"].index("sarkasme")
     bersih = [m["pre"].proses(str(t)) for t in teks]
     hasil = []
@@ -94,4 +89,4 @@ def prediksi(teks: list[str], progres=None) -> list[dict]:
 
 
 def threshold_sarkasme() -> float:
-    return float(muat_model()["konfigurasi"]["threshold_sarkasme"])
+    return THRESHOLD_SARKASME
