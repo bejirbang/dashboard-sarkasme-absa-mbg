@@ -8,19 +8,27 @@ Rencana lengkap: [rencana-dashboard.md](rencana-dashboard.md).
 
 | Halaman | File | Isi |
 |---|---|---|
-| Ringkasan | `halaman/ringkasan.py` | Kartu angka, distribusi aspek/sentimen/sarkasme, skor model OOF 5-fold |
+| Selamat datang | `halaman/selamat_datang.py` | Pengantar, alur penelitian, panduan tiap menu, cara memakai, daftar istilah, identitas pembuat |
+| Ringkasan | `halaman/ringkasan.py` | Kartu KPI dengan sparkline, sorotan otomatis per aspek, komposisi label (bar + donat), skor model OOF 5-fold |
 | Distribusi Respons | `halaman/distribusi_respons.py` | Jumlah per aspek, sentimen per aspek, sarkasme per aspek, tabel silang, tren bulanan, contoh komentar |
 | Performa Model | `halaman/performa_model.py` | Metrik rata-rata ± sd, classification report OOF, confusion matrix, skor per fold, perbandingan 6 metode imbalance, contoh salah prediksi |
 | Coba Model | `halaman/coba_model.py` | Prediksi satu kalimat dan unggah CSV (maks. 500 baris) |
 
-`app.py` adalah titik masuk: mengatur navigasi (`st.navigation`, menu di atas) ke keempat halaman di folder `halaman/`. Folder ini sengaja tidak bernama `pages/` karena nama itu memicu mode multipage lama Streamlit.
+`app.py` adalah titik masuk: mengatur navigasi (`st.navigation`, menu di atas) ke kelima halaman di folder `halaman/` dan menampilkan footer hak cipta di bawah setiap halaman. Folder ini sengaja tidak bernama `pages/` karena nama itu memicu mode multipage lama Streamlit.
 
-Filter sidebar (media, rentang tanggal, aspek) berlaku di halaman Distribusi dan Performa, dan tetap tersimpan saat pindah halaman. Di halaman Performa, filter hanya mengubah confusion matrix dan contoh salah prediksi; metrik utama selalu dari seluruh data.
+Filter (media, rentang tanggal, aspek) ada di tombol **Filter** di kanan judul halaman Distribusi dan Performa, dengan ringkasan filter aktif di bawah judul. Filter tetap tersimpan saat pindah halaman. Di halaman Performa, filter hanya mengubah confusion matrix dan contoh salah prediksi; metrik utama selalu dari seluruh data.
 
 Folder `inti/`:
 
-- `data.py`: muat `data/` dan filter sidebar bersama.
-- `grafik.py`: warna tetap per kelas, format angka Indonesia, fungsi grafik plotly.
+- `data.py`: muat `data/` (di-cache) dan deret bulanan untuk sparkline.
+- `tampilan.py`: identitas pembuat (`IDENTITAS`: nama, NIM, prodi, kampus; isian kosong tidak ditampilkan), kepala halaman dengan filter popover, judul kartu, dan footer.
+- `grafik.py`: warna tetap per kelas (palet Nord), format angka Indonesia, fungsi grafik plotly.
+
+Tema Nord terang/gelap diatur di `.streamlit/config.toml`; pengguna mengganti mode lewat menu ⋮ → Settings. Tombol **Ganti tema** di kanan atas menyalakan tema alternatif merah-hitam bergaya komik: CSS ada di `inti/tema_alternatif.css` dan hanya disisipkan saat tombol aktif; grafik plotly ikut menyesuaikan (teks putih, latar transparan) lewat `tema_alt()` di `inti/grafik.py`. CSS menargetkan kelas `.st-key-tema_alt` (pembungkus isi halaman) dan `.st-key-kartu_*`; karena itu setiap kartu dibuat dengan `kartu()` dari `inti/tampilan.py`, bukan `st.container(border=True)`. Banner tahap pengembangan bisa dimatikan dengan `TAHAP_PENGEMBANGAN = False` di file yang sama.
+
+Tombol **Panduan** mengambang di kanan bawah setiap halaman (`tombol_panduan()` di `inti/tampilan.py`). Isinya pilihan "Mau ngapain?" (daftar `PANDUAN`): setiap tujuan berisi penjelasan singkat dan tombol ke menu yang tepat; tujuan yang menunjuk tab tertentu di halaman Performa langsung membuka tab itu. Posisi tombol diatur di `inti/dasar.css` (selalu dimuat). Maskot original `inti/maskot.svg` sedang dimatikan (`TAMPILKAN_MASKOT = False` di `inti/tampilan.py`) sampai desainnya final; jika dinyalakan, di tema alternatif maskot (versi chibi pembuat dashboard dengan syal merah, dibuat khusus untuk dashboard ini) muncul di atas tombol dan di dalam panduan. Tema alternatif juga punya efek klik, hover, dan perpindahan halaman; efek ini tidak tampil jika pengguna mengaktifkan pengaturan "kurangi animasi" di sistemnya.
+
+Catatan pengembangan: setelah mengubah file di `inti/`, hentikan server (Ctrl+C) dan jalankan ulang `streamlit run app.py`, karena modul yang di-import tidak dimuat ulang otomatis. Layout mengikuti pola template dashboard Streamlit (`dashboard-metrics`, `dashboard-compute`) dan gaya dashboard Tremor/shadcn: judul dengan aksi di kanan, filter di popover, kartu KPI dengan sparkline, kartu berjudul dengan toolbar, dan tab untuk halaman panjang.
 - `model_mtl.py`: salinan persis `LayerDrop` + `ModelMTL` dari `scripts/train_mtl_v2.py` repo TA.
 - `preprocessing.py`: salinan persis `Preprocessor` dan konstanta regex dari `scripts/preprocessing_model.py` repo TA.
 - `prediksi.py`: unduh model dari Hugging Face (`clashlayer/sarcasm-absa-mbg`), muat sekali per server, prediksi.
